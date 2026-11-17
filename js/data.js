@@ -84,6 +84,76 @@ const CATEGORIES = ["All", "Mechanical Design", "Robotics", "Aerospace"];
 */
 const PROJECTS = [
   {
+    id: "stms-emissivity-study",
+    result: { num: "≤ 0.3 °C", label: "Thermal Desktop vs. hand energy balance, all six emissivities" },
+    name: "STMS Emissivity Study (Preliminary)",
+    course: "UCI Spacecraft Thermal Management Systems (STMS), Space Theory Subteam",
+    oneLiner: "Built a simplified Thermal Desktop model of a CubeSat and swept the radiating face's emissivity from 0.3 to 0.8 in a simulated 500 km orbit. Results match an independent hand energy balance to within 0.3 °C.",
+    role: "Thermal Engineer, Space Theory Subteam: built and ran the Thermal Desktop model, the emissivity sweep, and the hand-calculation check.",
+    timeframe: "Oct 2026 – Present",
+    category: "Aerospace",
+    tags: ["Thermal Desktop", "RadCAD", "SINDA", "AutoCAD", "SolidWorks"],
+    status: "In Progress",
+    featured: true,
+    thumb: { src: "images/stms-td-vs-handcalc.png", alt: "Average temperature versus emissivity, Thermal Desktop and hand calculation overlapping" },
+    media: {
+      type: "photos",
+      items: [
+        { src: "images/stms-td-vs-handcalc.png", alt: "Average temperature versus emissivity from Thermal Desktop and from the hand calculation, overlapping closely", caption: "Simulation: Thermal Desktop average temperature against the hand energy balance" },
+        { src: "images/stms-temperature-vs-time.png", alt: "Node temperature versus time over the last two orbits for each emissivity", caption: "Simulation: node temperature over the last two orbits, one trace per emissivity" },
+      ],
+    },
+    sections: {
+      problem: `The team's variable-emissivity device (VED) is a radiator face whose emissivity can
+        change. Before sizing anything, the subteam needed a first answer to a basic question: how
+        much does the satellite's temperature move as emissivity moves? This study is preliminary
+        and gives the team a working baseline model and a first set of numbers to react to.`,
+      contribution: `I built the Thermal Desktop model, set up the orbit and case set, ran the six
+        emissivity cases, and checked each against a hand energy balance. I started from the
+        team's simplified SolidWorks CubeSat model and measured the VED face in AutoCAD.`,
+      approach: `<ul>
+          <li><strong>Geometry:</strong> VED face area of 0.00828 m², measured in AutoCAD.</li>
+          <li><strong>Thermal model:</strong> the CubeSat is one isothermal node with a 1800 J/K
+            thermal mass and 3 W of internal heat. Only the VED face radiates to space.</li>
+          <li><strong>Optical properties:</strong> emissivity and solar absorptance are Thermal
+            Desktop symbols, so one case set sweeps all six values. Absorptance tracks
+            emissivity: &alpha;<sub>s</sub> = 0.28 + 0.16(&epsilon; &minus; 0.3)/0.5.</li>
+          <li><strong>Orbit:</strong> 500 km circular orbit (5,677 s period), &beta; = 0&deg;, with
+            eclipse and the VED facing the Sun when lit. Solar flux 1322 W/m².</li>
+          <li><strong>Run:</strong> 30-orbit transient from 430 K in RadCAD and SINDA; results
+            read from the last orbit.</li>
+          <li><strong>Check:</strong> each case compared with a hand energy balance on the same
+            inputs.</li>
+        </ul>`,
+      challenges: `<ul>
+          <li><strong>Orbit setup:</strong> Thermal Desktop rejects a zero Earth-IR value, so I
+            used a near-zero placeholder to run a solar-only case.</li>
+          <li><strong>Solver setup:</strong> the SINDA run failed on a COM registration error
+            until I re-registered the SINDA runner.</li>
+          <li><strong>Boundary node:</strong> the 2.73 K space node in the output had to be
+            filtered out before plotting the temperature histories.</li>
+        </ul>`,
+      results: `<strong>Simulation results</strong> (last of 30 orbits, 500 km, &beta; = 0&deg;,
+        sun-facing when lit). Average temperature, Thermal Desktop vs. hand calculation:
+        <ul>
+          <li>&epsilon; 0.3: 158.9 &deg;C vs. 158.9 &deg;C</li>
+          <li>&epsilon; 0.4: 133.5 &deg;C vs. 133.3 &deg;C</li>
+          <li>&epsilon; 0.5: 115.5 &deg;C vs. 115.2 &deg;C</li>
+          <li>&epsilon; 0.6: 101.9 &deg;C vs. 101.7 &deg;C</li>
+          <li>&epsilon; 0.7: 91.2 &deg;C vs. 91.0 &deg;C</li>
+          <li>&epsilon; 0.8: 82.4 &deg;C vs. 82.3 &deg;C</li>
+        </ul>
+        Raising emissivity from 0.3 to 0.8 lowers the average temperature by about 76 &deg;C, and
+        the curve flattens at high emissivity.`,
+      takeaways: `<strong>Limits.</strong> Thermal mass, internal heat, solar absorptance and
+        attitude are placeholders until the team confirms them. The sun-facing case is a hot
+        bound, not a prediction of flight temperature. Albedo and Earth infrared are not in these
+        runs; a separate estimate puts them at roughly +4 to +8 &deg;C. <strong>Next:</strong>
+        hot and cold attitude cases, a 400 km orbit, Earth infrared and albedo, and
+        team-confirmed inputs.`,
+    },
+  },
+  {
     id: "attritable-drone-capstone",
     name: "One Way Attritable Drone (Senior Capstone, Design Phase)",
     course: "MAE 151A/151B, Senior Capstone",
