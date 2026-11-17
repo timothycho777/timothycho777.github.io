@@ -95,10 +95,11 @@ const PROJECTS = [
     tags: ["Thermal Desktop", "RadCAD", "SINDA", "AutoCAD", "SolidWorks"],
     status: "In Progress",
     featured: true,
-    thumb: { src: "images/stms-td-vs-handcalc.png", alt: "Average temperature versus emissivity, Thermal Desktop and hand calculation overlapping" },
+    thumb: { src: "images/stms-orbit-model.png", focus: "25% 50%", alt: "Thermal Desktop view of the CubeSat model inside the 500 km orbit setup, with Earth shown as a sphere" },
     media: {
       type: "photos",
       items: [
+        { src: "images/stms-orbit-model.png", alt: "Thermal Desktop view of the CubeSat model inside the 500 km orbit setup, with Earth shown as a sphere", caption: "Thermal Desktop: CubeSat model and the 500 km, &beta; = 0&deg; orbit setup (Earth as a sphere)" },
         { src: "images/stms-td-vs-handcalc.png", alt: "Average temperature versus emissivity from Thermal Desktop and from the hand calculation, overlapping closely", caption: "Simulation: Thermal Desktop average temperature against the hand energy balance" },
         { src: "images/stms-temperature-vs-time.png", alt: "Node temperature versus time over the last two orbits for each emissivity", caption: "Simulation: node temperature over the last two orbits, one trace per emissivity" },
       ],
