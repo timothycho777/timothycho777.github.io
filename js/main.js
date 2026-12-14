@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   populateSiteText();
   renderSkills();
   renderProjects();
-  initHeroLinkage();
+  initHeroOrbit();
   initScrollSpy();
   initRevealObserver();
 });

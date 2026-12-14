@@ -232,3 +232,105 @@ function initHeroLinkage() {
   }
   requestAnimationFrame(frame);
 }
+
+/* ---------- Animated hero figure: CubeSat in a 500 km circular orbit ----------
+   Drawn to scale: Earth radius 6371 km, orbit radius 6871 km. Sun from the
+   left (beta angle 0), so Earth's cylindrical shadow extends to the right.
+   The readout uses the real period (about 94.6 min) and eclipse geometry;
+   the animation runs one orbit every 24 s. */
+function initHeroOrbit() {
+  const mount = document.getElementById('hero-figure');
+  if (!mount) return;
+
+  const ns = 'http://www.w3.org/2000/svg';
+  const RE = 6371, ALT = 500, MU = 398600.4418;
+  const rOrbitKm = RE + ALT;
+  const periodMin = 2 * Math.PI * Math.sqrt(rOrbitKm ** 3 / MU) / 60;   // ~94.6 min
+  const eclipseHalf = Math.asin(RE / rOrbitKm);                          // ~68 deg from anti-sun line
+
+  const C = { x: 214, y: 192 };
+  const R = 96;                                  // Earth radius in px
+  const ro = R * rOrbitKm / RE;                   // orbit radius in px (to scale)
+
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 400 400');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Animated, to-scale diagram of a CubeSat in a 500 km circular orbit passing through Earth\'s shadow');
+
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(ns, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(n);
+    return n;
+  };
+  const mono = "var(--font-mono, monospace)";
+
+  // Sunlight: parallel rays from the left
+  const rays = el('g', { stroke: 'var(--ink-faint)', 'stroke-width': 1, opacity: 0.45 });
+  [-80, -40, 0, 40, 80].forEach(dy => {
+    el('line', { x1: 18, y1: C.y + dy, x2: 52, y2: C.y + dy }, rays);
+    el('path', { d: `M 52 ${C.y + dy} l -5 -3 M 52 ${C.y + dy} l -5 3`, fill: 'none' }, rays);
+  });
+  el('text', { x: 18, y: C.y - 96, 'font-family': mono, 'font-size': 8.5, 'letter-spacing': '0.08em', fill: 'var(--ink-faint)' }).textContent = 'SUN';
+
+  // Earth's shadow (cylindrical, beta = 0)
+  el('rect', { x: C.x, y: C.y - R, width: 400 - C.x, height: 2 * R, fill: 'var(--ink)', opacity: 0.06 });
+  el('text', { x: 382, y: C.y + R - 8, 'text-anchor': 'end', 'font-family': mono, 'font-size': 8.5, 'letter-spacing': '0.08em', fill: 'var(--ink-faint)' }).textContent = 'UMBRA';
+
+  // Earth: day side, night side, a few graticule lines
+  el('circle', { cx: C.x, cy: C.y, r: R, fill: 'var(--bg-elevated)', stroke: 'var(--ink-soft)', 'stroke-width': 1.2 });
+  el('path', { d: `M ${C.x} ${C.y - R} A ${R} ${R} 0 0 1 ${C.x} ${C.y + R} Z`, fill: 'var(--ink)', opacity: 0.12 });
+  const grat = el('g', { stroke: 'var(--ink-faint)', 'stroke-width': 0.6, fill: 'none', opacity: 0.45 });
+  [0.35, 0.7].forEach(k => el('ellipse', { cx: C.x, cy: C.y, rx: R * k, ry: R }, grat));
+  [-0.5, 0, 0.5].forEach(k => {
+    const y = C.y + R * k, hw = Math.sqrt(R * R - (R * k) ** 2);
+    el('line', { x1: C.x - hw, y1: y, x2: C.x + hw, y2: y }, grat);
+  });
+
+  // Orbit and the eclipse arc on it
+  el('circle', { cx: C.x, cy: C.y, r: ro, fill: 'none', stroke: 'var(--ink-faint)', 'stroke-width': 1, 'stroke-dasharray': '2 3' });
+  const a0 = -eclipseHalf, a1 = eclipseHalf;   // angles measured from the anti-sun (+x) direction
+  el('path', {
+    d: `M ${C.x + ro * Math.cos(a0)} ${C.y + ro * Math.sin(a0)} A ${ro} ${ro} 0 0 1 ${C.x + ro * Math.cos(a1)} ${C.y + ro * Math.sin(a1)}`,
+    fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, opacity: 0.55,
+  });
+
+  // CubeSat: 1U body with two deployed panels, kept nadir-pointing
+  const sat = el('g', {});
+  const panelL = el('rect', { x: -15, y: -2, width: 9, height: 4, fill: 'var(--accent)' }, sat);
+  const panelR = el('rect', { x: 6, y: -2, width: 9, height: 4, fill: 'var(--accent)' }, sat);
+  const body = el('rect', { x: -4.5, y: -4.5, width: 9, height: 9, fill: 'var(--bg-elevated)', stroke: 'var(--accent)', 'stroke-width': 1.6 }, sat);
+
+  // Readout
+  const ro1 = el('text', { x: 382, y: 30, 'text-anchor': 'end', 'font-family': mono, 'font-size': 9, fill: 'var(--ink-soft)' });
+  const ro2 = el('text', { x: 382, y: 44, 'text-anchor': 'end', 'font-family': mono, 'font-size': 9, fill: 'var(--ink-faint)' });
+  ro2.textContent = `h = ${ALT} km · T = ${periodMin.toFixed(1)} min · eclipse ${(periodMin * eclipseHalf / Math.PI).toFixed(1)} min`;
+
+  mount.appendChild(svg);
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loopMs = 24000;
+  let start = null;
+
+  function draw(phase) {
+    // phase 0..1 around the orbit, clockwise on screen, starting at the sub-solar point
+    const ang = Math.PI - phase * 2 * Math.PI;           // screen angle from +x
+    const x = C.x + ro * Math.cos(ang), y = C.y - ro * Math.sin(ang);
+    const fromAntiSun = Math.atan2(-(y - C.y), x - C.x);  // 0 on the shadow axis
+    const inShadow = Math.abs(fromAntiSun) < eclipseHalf;
+    const deg = -ang * 180 / Math.PI + 90;                // panels tangent to the orbit
+    sat.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(1)})`);
+    const col = inShadow ? 'var(--ink-faint)' : 'var(--accent)';
+    panelL.setAttribute('fill', col); panelR.setAttribute('fill', col); body.setAttribute('stroke', col);
+    const tMin = phase * periodMin;
+    ro1.textContent = `t = ${tMin.toFixed(1).padStart(4, '0')} min   ${inShadow ? 'ECLIPSE' : 'SUNLIT'}`;
+  }
+
+  if (reduce) { draw(0.42); return; }
+  function frame(ts) {
+    if (start === null) start = ts;
+    draw(((ts - start) % loopMs) / loopMs);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
