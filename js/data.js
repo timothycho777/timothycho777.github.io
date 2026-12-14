@@ -96,7 +96,7 @@ const PROJECTS = [
     tags: ["Thermal Desktop", "RadCAD", "SINDA", "AutoCAD", "SolidWorks"],
     status: "In Progress",
     featured: true,
-    thumb: { src: "images/stms-orbit-model.png", focus: "25% 50%", alt: "Thermal Desktop view of the CubeSat model inside the 500 km orbit setup, with Earth shown as a sphere" },
+    thumb: { src: "images/thumbs/stms.jpg", alt: "Thermal Desktop view of the CubeSat model inside the 500 km orbit setup, with Earth shown as a sphere" },
     media: {
       type: "photos",
       items: [
@@ -167,7 +167,7 @@ const PROJECTS = [
     tags: ["SolidWorks", "Trade Studies", "3D Printing", "Systems Engineering", "UAS"],
     status: "In Progress",
     featured: true,
-    thumb: { src: "images/capstone-preliminary-design.png", focus: "50% 50%", alt: "Labeled SolidWorks render of the tiltrotor tricopter: two front tilt motors on the wing, a rear lift motor on the tail boom, a fuselage pod and a tail fin" },
+    thumb: { src: "images/thumbs/capstone.jpg", alt: "SolidWorks render of the tiltrotor tricopter: two front tilt motors on the wing, a rear lift motor on the tail boom, a fuselage pod and a tail fin" },
     media: {
       type: "photos",
       items: [
@@ -273,6 +273,7 @@ const PROJECTS = [
   },
   {
     id: "quadrotor",
+    thumb: { src: "images/thumbs/quadrotor.jpg", alt: "Top-down view of the carbon-fiber quadrotor frame with four motors soldered to the 4-in-1 ESC" },
     result: { num: "−35.6%", label: "Prop-guard mass, v1 to v2 (CAD mass)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
@@ -421,7 +422,7 @@ const PROJECTS = [
     featured: true,
     hidePageDiagram: true, // the diagram is the home-page card image only; the project page skips it
     media: { type: "diagram", key: "fourbar" },
-    thumb: { src: "images/bear-walker-cad.png", alt: "CAD assembly of the Bear Walker's laser-cut leg mechanism and body panels" },
+    thumb: { src: "images/thumbs/walker.jpg", alt: "CAD assembly of the Bear Walker's laser-cut leg mechanism and body panels" },
     sections: {
       problem: `MAE 183 (computer-aided mechanical design) ran as a two-stage arc: first an
         individual sequence synthesizing and validating a four-bar leg linkage in GeoGebra and
@@ -541,6 +542,7 @@ const PROJECTS = [
   },
   {
     id: "zotbotics-arm",
+    thumb: { src: "images/thumbs/zotbotics.jpg", alt: "The ZotBotics team standing with the assembled robotic arm on its demo stand" },
     result: { num: "1st of 14", label: "Team result, rock-paper-scissors robot-arm competition" },
     name: "ZOTBotics — Robot Arm",
     course: "UCI ZOTBotics Makerspace (ZIMS)",
