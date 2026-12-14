@@ -276,11 +276,11 @@ const PROJECTS = [
     result: { num: "−35.6%", label: "Prop-guard mass, v1 to v2 (CAD mass)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
-    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, and a built airframe awaiting flight-controller bring-up.",
-    role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build.",
+    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is under way; nothing has flown.",
+    role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build, soldering, and flight-controller bring-up.",
     timeframe: "Sep 2026 – Present",
     category: "Robotics",
-    tags: ["CAD", "SolidWorks", "FEA", "3D Printing"],
+    tags: ["CAD", "SolidWorks", "FEA", "3D Printing", "Soldering"],
     status: "In Progress",
     featured: true,
     media: { type: "diagram", key: "quadrotor" },
@@ -298,24 +298,49 @@ const PROJECTS = [
         and navigate indoors using only onboard sensors, no GPS.`,
       contribution: `Independent Project Lead on a solo build: component selection, full-assembly
         CAD in SolidWorks, a vibration-isolated flight-controller mount and 4-spoke TPU prop guards
-        modeled from scratch, the prop-guard redesign and its FEA comparison, and building the
-        hardware.`,
-      approach: `<strong>Where it stands:</strong> the airframe is designed and built. The motors
-        have not been run and the flight controller is not configured yet, so nothing has flown.
-        <br><br><strong>Planned:</strong> an ArduPilot flight controller fusing IMU, optical-flow,
-        and barometer readings, with a ROS 2 companion computer for mission planning. Neither is
-        set up.<br><br><strong>Done so far is mechanical:</strong> custom parts modeled from
+        modeled from scratch, the prop-guard redesign and its FEA comparison, building and
+        soldering the hardware, and bringing up the flight controller.`,
+      approach: `<strong>Where it stands (Dec 2026):</strong> the airframe is designed and built,
+        all four motors and the XT60 battery lead are soldered to the 4-in-1 ESC, and ArduPilot
+        Copter firmware is flashed to the flight controller. The flight controller is not yet
+        wired to the ESC, the first current-limited power-on (smoke test) has not been run, and
+        the motors have not spun, so nothing has flown.<br><br>
+        <strong>Power system:</strong> the four motors' phase leads, then a 35 V 1000 &micro;F
+        capacitor and the XT60 lead, are soldered to the ESC's power pads. Before any
+        battery goes near it, I checked every joint with a multimeter: each motor's pads connect
+        only through its own windings, with no shorts between motors or to the battery pads, and
+        the battery-lead polarity is correct.<br><br>
+        <strong>Flight controller:</strong> ArduPilot Copter is flashed over USB in DFU mode, and
+        Mission Planner connects and reads the IMU. No battery was needed for this step, so it
+        came before the smoke test. Calibrations, the RC link, and the motor test are next.
+        <br><br><strong>Planned:</strong> ArduPilot fusing IMU, optical-flow, and barometer
+        readings for indoor position hold, with a ROS 2 companion computer for mission planning.
+        Neither is set up.<br><br><strong>Mechanical work:</strong> custom parts modeled from
         scratch rather than sourced, and a prop guard redesigned, printed in TPU, and compared by
         FEA (see the component write-up below).`,
-      challenges: `The printed v2 prop guard fits the frame after iterative tolerance
-        corrections, but it is heavier than I want, so a lighter iteration is the next design
-        step. Its mass numbers so far come from CAD, not a scale, and the FEA has not been checked
+      challenges: `<strong>A cable that would have shorted the board.</strong> The ESC ships with
+        an 8-pin cable to the flight controller, but the two boards order their pins differently.
+        Reading the socket labels off a close-up photo and beeping out the cable with a
+        multimeter showed the battery-voltage wire sits at an end pin, so plugged in straight it
+        would land on the flight controller's ground or current-sense pin. I am re-pinning the
+        cable by signal name (ground, battery voltage, the four motor signals, telemetry, current)
+        and checking every wire before the board sees power.<br><br>
+        <strong>No barometer on the flight controller.</strong> After flashing, Mission Planner
+        reported zero absolute pressure, which matches ArduPilot's notes for this board: it has
+        no working barometer. Altitude hold needs one, so an external I2C barometer on the
+        board's SDA/SCL pads has to go in first.<br><br>
+        <strong>Prop-guard weight.</strong> The printed v2 guard fits the frame after iterative
+        tolerance corrections, but it is heavier than I want, so a lighter iteration is planned.
+        Its mass numbers so far come from CAD, not a scale, and the FEA has not been checked
         against a physical test.`,
-      results: `In progress. <strong>Done:</strong> airframe CAD, built hardware, and a prop-guard
+      results: `In progress. <strong>Done:</strong> airframe CAD and built hardware; motors,
+        capacitor, and battery lead soldered to the ESC with continuity, short, and polarity
+        checks passed; ArduPilot flashed with the IMU reading in Mission Planner; and a prop-guard
         redesign from v1 to v2 that cut CAD mass 35.6% (77.1 g to 49.7 g), with an FEA stiffness
-        comparison below. <strong>Not done:</strong> flight-controller configuration, running the
-        motors, and any flight. <strong>Next:</strong> bring-up, a lighter guard iteration, and a
-        physical deflection test of the printed guard.`,
+        comparison below. <strong>Not done:</strong> the ESC-to-flight-controller connection, the
+        smoke test, calibrations, running the motors, and any flight. <strong>Next:</strong>
+        re-pin and connect the ESC cable, a current-limited smoke test, calibrations and a
+        props-off motor test, then an external barometer before altitude hold.`,
     },
   },
   {
