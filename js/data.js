@@ -283,12 +283,19 @@ const PROJECTS = [
     tags: ["CAD", "SolidWorks", "FEA", "3D Printing", "Soldering"],
     status: "In Progress",
     featured: true,
-    media: { type: "diagram", key: "quadrotor" },
+    media: {
+      type: "photos",
+      items: [
+        { src: "images/quadrotor-build-top.jpg", alt: "Top-down view of the carbon-fiber X frame on a soldering mat, with four brushless motors on the arms and each motor's three leads routed to a 4-in-1 ESC at the center", caption: "Top view, Dec 2026: 250 mm carbon-fiber frame with all four motors soldered to the Holybro Tekko32 4-in-1 ESC" },
+        { src: "images/quadrotor-esc-power.jpg", alt: "Close-up of the 4-in-1 ESC with motor phase wires soldered to its pads, a black electrolytic capacitor, and the red and black XT60 battery leads soldered to the power pads", caption: "Power wiring: a 35 V 1000 µF capacitor soldered across the ESC's + and - battery pads, with the XT60 lead on the same pads and the motor phase leads on the outputs. Continuity, short, and polarity checks passed; no battery connected yet." },
+      ],
+    },
     subProjects: ["quadrotor-prop-guard"],
     photoNeeds: [
       "SolidWorks render of the full 250mm airframe assembly",
       "Photos of the printed TPU 4-spoke prop guards and the vibration-isolated FC mount",
-      "Photo of the assembled quadrotor in its current state",
+      "Photo of the re-pinned ESC-to-FC cable and the mounted flight controller",
+      "Smoke-test setup photo, then the props-off motor test",
       "A weighed (not CAD) mass of the printed v2 guard",
     ],
     sections: {
