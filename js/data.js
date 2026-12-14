@@ -19,8 +19,9 @@ const SITE = {
     prototyping: SolidWorks CAD and simulation, 3D-printed and team-fabricated hardware, and
     the electrical wiring that gets a design running on a bench. I designed the hand
     end-effector for a robotic arm that placed 1st of 14 teams, took a four-bar leg mechanism
-    from kinematic design to a team-built walking robot, and am now building a quadrotor for
-    GPS-denied indoor navigation, starting with a redesigned prop guard compared by FEA.`,
+    from kinematic design to a team-built walking robot, and am now working on a senior-capstone
+    tiltrotor VTOL drone (fuselage and wing CAD, battery trade study, 3D-printed airframe) alongside
+    a quadrotor for GPS-denied indoor navigation, starting with a redesigned prop guard compared by FEA.`,
   // Shown in the hero. Static facts only (see Education & Skills in the Experience Bank).
   stats: [
     { num: "1st of 14", label: "Robot-arm competition" },
@@ -36,7 +37,7 @@ const SKILL_GROUPS = [
   {
     label: "CAD & Simulation",
     icon: "cube",
-    skills: ["SolidWorks", "SolidWorks Simulation (FEA)", "SolidWorks Motion Analysis", "AutoCAD", "GeoGebra (kinematics)"],
+    skills: ["SolidWorks", "SolidWorks Simulation (FEA)", "SolidWorks Motion Analysis", "Trade Studies (weighted scoring)", "AutoCAD", "GeoGebra (kinematics)"],
   },
   {
     label: "Prototyping & Fabrication",
@@ -156,41 +157,118 @@ const PROJECTS = [
   },
   {
     id: "attritable-drone-capstone",
-    name: "One Way Attritable Drone (Senior Capstone, Design Phase)",
+    result: { num: "Hover not yet stable", label: "Proof-of-concept test result; the design is being revised" },
+    name: "One-Way Attritable Drone: Tiltrotor VTOL (Senior Capstone)",
     course: "MAE 151A/151B, Senior Capstone",
-    oneLiner: "Five-person UC Irvine senior capstone team designing a low-cost autonomous aircraft in response to a Dassault Systèmes request for proposal. Currently in the design phase; I made the conceptual CAD in SolidWorks.",
-    role: "Team Member (5 students; roles not yet assigned). Made the conceptual CAD in SolidWorks.",
+    oneLiner: "Five-person UC Irvine capstone team designing a low-cost, autonomous tiltrotor tricopter VTOL aircraft for a Dassault Systèmes request for proposal. I model the fuselage and wing in SolidWorks, ran the battery trade study, and 3D-print the fuselage. The first proof-of-concept did not hover stably, and that result is driving the next design.",
+    role: "Team Member (5 students). My work: fuselage and wing CAD in SolidWorks, the battery component analysis and trade study, and 3D printing the fuselage.",
     timeframe: "Fall 2026 – Present",
     category: "Aerospace",
-    tags: ["CAD", "SolidWorks", "Conceptual Design", "UAS"],
+    tags: ["SolidWorks", "Trade Studies", "3D Printing", "Systems Engineering", "UAS"],
     status: "In Progress",
     featured: true,
-    media: { type: "diagram", key: "capstone" },
-    photoNeeds: [
-      "SolidWorks render of the conceptual CAD, once the instructors and teammates agree it can be shown publicly",
-      "Team photo",
-      "Later: analysis plots, build photos and test results as they exist",
-    ],
+    thumb: { src: "images/capstone-preliminary-design.png", focus: "50% 50%", alt: "Labeled SolidWorks render of the tiltrotor tricopter: two front tilt motors on the wing, a rear lift motor on the tail boom, a fuselage pod and a tail fin" },
+    media: {
+      type: "photos",
+      items: [
+        { src: "images/capstone-preliminary-design.png", alt: "Labeled SolidWorks render of the tiltrotor tricopter: two front tilt motors on the wing, a rear lift motor on the tail boom, a fuselage pod and a tail fin", caption: "Preliminary design (SolidWorks): two front tilt motors, one rear lift motor, a roughly 1.2 m wing, fuselage pod, tail boom and fin. Part labels are my reading of the CAD." },
+        { src: "images/capstone-fuselage-cad.png", alt: "Two SolidWorks views of the fuselage pod: an open top view showing the payload window and shelves, and a side view showing the lattice ribs along the lower shell", caption: "Fuselage CAD: 2 mm shell in three sections, belly payload window, nose camera port, lattice ribs along the lower shell" },
+      ],
+    },
     sections: {
       problem: `Dassault Systèmes issued a request for proposal to university capstone teams for a
         small, low-cost unmanned aircraft: cheap enough to lose, carried and launched by one person,
-        and flown with no pilot in the loop. The aircraft has to handle three kinds of mission:
-        autonomous waypoint navigation, delivering a small payload to a ground target, and ending
-        the flight by impacting a target. At UC Irvine the program runs through MAE 151A/151B with a
-        UCI faculty sponsor, and Dassault Systèmes provides the engineering environment, training,
-        mentoring and hardware funding. The year ends with a multi-school flyoff planned for
-        June 2027.`,
-      contribution: `Team Member on a five-person team; roles have not been assigned yet. I made
-        the conceptual CAD in SolidWorks. Design specifics are not published yet.`,
-      approach: `<strong>Where it stands:</strong> the team is in the design phase, and the
-        conceptual CAD exists. There are no analysis results, hardware or flight tests to report
-        yet.<br><br><strong>How the program runs:</strong> a sequence of design reviews, from
-        requirements through preliminary and critical design, then a flight readiness review where
-        the aircraft must have flown, ahead of the flyoff. Requirements, architecture, geometry,
-        analysis and cost are expected to stay connected in Dassault's 3DEXPERIENCE platform.`,
-      results: `In progress. <strong>Done so far:</strong> a conceptual CAD. <strong>Nothing to
-        report yet:</strong> analysis results, hardware, or flight tests. This page will be updated
-        as the design matures.`,
+        and flown with no pilot in the loop. It has to navigate waypoints autonomously, release a
+        small payload near a ground target, and end the flight by striking a target. At UC Irvine
+        the program runs through MAE 151A/151B with a faculty sponsor, and the year ends with a
+        multi-school flyoff planned for June 2027.<br><br>
+        <strong>Key requirements:</strong> unit cost under $750, takeoff weight at most 5 lb (2.27 kg)
+        including a 0.5 lb (227 g) payload, at least 3 km of range, no manual piloting, a
+        programmable geofence, a telemetry-loss failsafe, and a deliberate human action to arm.`,
+      contribution: `Team Member on a five-person team. My own work:
+        <ul>
+          <li><strong>Fuselage CAD:</strong> a 530 mm pod with a 2 mm shell split into nose, mid and
+            tail sections, a belly payload window, a nose camera port, mounting shelves and lattice
+            ribs.</li>
+          <li><strong>Wing CAD:</strong> SD7037 tapered half wings, about 1.2 m span, 3&deg; dihedral
+            per side, built around a carbon-fiber spar tube.</li>
+          <li><strong>Battery component analysis and trade study:</strong> an eight-pack comparison
+            with weighted scoring, plus the hover-power and mission-energy estimates behind it.</li>
+          <li><strong>3D printing:</strong> printed the fuselage in PLA and prepared the proof-of-concept
+            test fuselage.</li>
+        </ul>
+        The airframe and payload trade studies, the requirements and the preliminary design
+        review were team efforts, described below as the team's work.`,
+      approach: `<strong>Concept selection (team trade studies, weighted scoring):</strong>
+        <table class="trade-table">
+          <caption>Airframe: unit cost 20%, weight 15%, endurance 20%, accuracy 20%, complexity 15%, style 10%</caption>
+          <thead><tr><th>Option</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed-wing VTOL (selected)</td><td>3.80</td></tr>
+            <tr><td>Quadcopter</td><td>3.70</td></tr>
+            <tr><td>Conventional fixed wing</td><td>3.50</td></tr>
+          </tbody>
+        </table>
+        The scores are close, so the choice rests on the mission: time does not matter, only accuracy,
+        and the fixed-wing VTOL keeps VTOL accuracy while gaining range and flight time.
+        <table class="trade-table">
+          <caption>Payload release: cost 30%, weight 30%, complexity 20%, reliability 20%</caption>
+          <thead><tr><th>Option</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>Servo latch arm (selected)</td><td>4.8</td></tr>
+            <tr><td>Trapdoor</td><td>4.5</td></tr>
+            <tr><td>Electromagnet</td><td>2.8</td></tr>
+          </tbody>
+        </table>
+        <strong>Battery trade study (my analysis):</strong> I compared eight packs on energy, mass,
+        current rating and price. The selected Turnigy 4S 4000 mAh 40C pack stores 59.2 Wh at
+        337 g and scored 4.70 in weighted scoring, against 3.35 for the Tattu option and 2.80 for
+        CNHL. It gives about 2&times; the energy the mission needs. The lighter Tattu 2300 mAh pack
+        has only 1.2&times; the needed energy, too thin for a VTOL that cannot glide in. The best
+        energy per pound belongs to a Li-ion pack, but its 25&ndash;45 A rating sits close to the
+        estimated 28 A peak and its voltage sags at low charge, which is risky for landing.
+        <br><br>
+        <strong>Hover and energy estimates:</strong> 17.1 N thrust, 0.152 m&sup2; of propeller
+        disk area, about 277 W electrical and about 19 A in hover, with a 28 A peak at a
+        thrust-to-weight ratio of 1.3. Conservative mission energy is 27.5 Wh against 29 Wh for the
+        baseline, with 47.4 Wh usable from the pack. The low-battery plan warns at 60% consumed and
+        lands at 65%.<br><br>
+        <strong>Other team trade studies:</strong> camera (Pi Camera Module 3 Wide, a 102&deg; view that
+        sees about 247 m of ground at 100 m altitude) and power distribution (separate rails so a
+        servo stall cannot reset the computer or flight controller).
+        <br><br>
+        <strong>Wing:</strong> SD7037 at root and tip, 360 mm root chord tapering to 255 mm,
+        about 0.37 m&sup2; area and aspect ratio of about 3.9, with a 3&deg; dihedral per side
+        (checked against both the CAD and an XFLR5 model of the plane). The target static margin
+        is 10&ndash;15% of mean chord.`,
+      challenges: `Building and testing the proof-of-concept fuselage showed what does not work:
+        <ul>
+          <li><strong>Print size:</strong> the 530 mm pod is longer than the print bed, so I split it
+            at ring bulkheads with alignment tabs and epoxy.</li>
+          <li><strong>Floating regions:</strong> the front of the fuselage printed with unsupported
+            regions; the geometry needs reworking for printing.</li>
+          <li><strong>Printed motor arms sag:</strong> flat printed arms are too weak, so the next
+            version uses a 10 &times; 8 mm carbon-fiber tail rod as the boom.</li>
+          <li><strong>Glue-only joints:</strong> glue alone does not hold well on a 2 mm shell, so
+            parts will be bolted to a ring bulkhead.</li>
+          <li><strong>Weight:</strong> the fuselage came out at 334 g in standard PLA, so I plan to
+            reprint in lightweight PLA and reinforce only the motor mounts and ring bulkhead.</li>
+        </ul>`,
+      results: `<strong>Proof-of-concept (team test, 9 Dec 2026):</strong> the motors spun the
+        propellers, larger propellers gave more thrust at lower RPM, and the fuselage housed every
+        component with room to spare. The proof-of-concept weighed about 2 lb.
+        <strong>Stable hover was not achieved</strong>, so hover height was not verified. The
+        limitation was narrowed to unbalanced forces and moments. The test also gave hover
+        throttle data (max 28,560 RPM): 2.27 lb needed about 40% (11,424 RPM), 4 lb about 55%
+        (15,708 RPM) and 5 lb about 60% (17,136 RPM).<br><br>
+        <strong>Not yet verified:</strong> the 4 lb-class hover requirement and the full range
+        requirement, which need a wing and a flight.<br><br>
+        <strong>Estimate, not a measurement:</strong> lightweight PLA should bring the fuselage to
+        about 185 g (a range of 165&ndash;215 g), roughly a 45% reduction. I have not printed it yet.`,
+      takeaways: `<strong>Next:</strong> rebalance the forces and moments that kept the proof-of-concept
+        from hovering, switch to a carbon-fiber boom with a bolted ring bulkhead, reprint the
+        fuselage in lightweight PLA, print and fit the wings, and fly. The design reviews run
+        through critical design and the flight readiness review ahead of the June 2027 flyoff.`,
     },
   },
   {
