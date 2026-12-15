@@ -100,6 +100,7 @@ const PROJECTS = [
     media: {
       type: "photos",
       items: [
+        { src: "images/stms-antsat-model.png", alt: "Simplified CAD model of the AntSat 01 CubeSat with four deployed solar panels, with the top face highlighted in red", caption: "Simplified model of AntSat 01, the CubeSat I ran the thermal analysis on. The analysis covers the variable-emissivity device (VED), shown in red." },
         { src: "images/stms-orbit-model.png", alt: "Thermal Desktop view of the CubeSat model inside the 500 km orbit setup, with Earth shown as a sphere", caption: "Thermal Desktop: CubeSat model and the 500 km, &beta; = 0&deg; orbit setup (Earth as a sphere)" },
         { src: "images/stms-td-vs-handcalc.png", alt: "Average temperature versus emissivity from Thermal Desktop and from the hand calculation, overlapping closely", caption: "Simulation: Thermal Desktop average temperature against the hand energy balance" },
         { src: "images/stms-temperature-vs-time.png", alt: "Node temperature versus time over the last two orbits for each emissivity", caption: "Simulation: node temperature over the last two orbits, one trace per emissivity" },
