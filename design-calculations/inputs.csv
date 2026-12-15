@@ -1,0 +1,15 @@
+input,value,source_or_assumption
+Motor KV tested (rpm per volt),2300,Measured about 2300 on the original ECO 2306 2400KV (Mini Quad Test Bench). ECO II may differ.
+Loaded pack voltage at full throttle (V),14.0,Assumption: 4S nominal 14.8 V minus sag. Check against a flight log.
+RPM loading factor,0.85,Assumption: loaded rpm is about 85% of KV x voltage.
+Prop diameter (in),5.1,HQProp R42 5.1x4.2x3 listings.
+Thrust coefficient CT,0.15,Assumption for a 3-blade 5-inch prop. Biggest uncertainty. Replace with thrust-stand data.
+Air density (kg/m^3),1.225,Standard sea level at 15 C.
+Hover figure of merit,0.45,Assumption for small props. Tune with a measured hover current.
+Motor and ESC efficiency in hover,0.70,Assumption.
+Battery capacity (mAh),1500,CNHL 1500 mAh 4S 130C.
+Nominal pack voltage (V),14.8,4 cells x 3.7 V.
+Usable fraction of capacity,0.80,Assumption: land with 20% left.
+Avionics power Phase 1 (W),3,Estimate.
+Avionics and payload power Phase 2 (W),12,Estimate: adds Pi 4 and lidar.
+Measured max thrust per motor (g),,Leave blank until a thrust test is run. If filled in it replaces the model max thrust.

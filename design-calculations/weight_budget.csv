@@ -1,0 +1,21 @@
+component,qty,spec_or_estimate_g_each,measured_g_each,phase1,phase2,x_mm,y_mm,z_mm,source_or_note
+"ZMR250 carbon frame, assembled",1,110,,1,1,0,0,-3,Estimate for a ZMR250-style carbon frame with hardware. Weigh yours.
+EMAX ECO II 2306 2400KV motor,4,30.2,,1,1,0,0,10,Spec: 30.2 g without wire. Four motors lumped at center (symmetric).
+HQ R42 5.1x4.2x3 prop,4,4.9,,1,1,0,0,30,Spec: 4.9 g each. Lumped at center.
+Tekko32 F4 4-in-1 50A ESC,1,13.8,,1,1,0,0,8,Spec: 13.8 g (Holybro).
+Mamba F405 MK2 V2 flight controller,1,7.5,,1,1,0,0,20,Spec: 7.5 g.
+"ESC capacitor, 1000 uF 35 V",1,4,,1,1,-30,0,10,Estimate.
+M3 nylon standoffs and screws (FC stack),1,4,,1,1,0,0,14,Estimate.
+RP2 V2 ELRS receiver with antenna,1,1.5,,1,1,-45,0,5,Estimate.
+CNHL 1500 mAh 4S 130C battery,1,183,,1,1,0,0,35,Spec: 183 g incl. lead and connector. Another retailer lists about 174 g.
+Battery strap,1,6,,1,1,0,0,35,Estimate. Not bought yet.
+"Power wiring: XT60 lead, 12 AWG wire, solder",1,12,,1,1,-25,0,8,Estimate.
+"Foam tape, zip ties, heat shrink",1,4,,1,1,0,0,5,Estimate.
+Prop nuts and fasteners,1,10,,1,1,0,0,10,Estimate.
+MS5611 barometer breakout (HiLetgo GY-63),1,2,,1,1,-20,0,20,Estimate. Planned purchase.
+"TPU prop guards, printed",4,6,,0,1,0,0,15,Placeholder until printed and weighed.
+"Raspberry Pi 4 Model B, bare board",1,46,,0,1,-15,0,55,Estimate from published board weight.
+LDROBOT LD19 lidar,1,47,,0,1,10,0,90,Approximate.
+"5 V UBEC, 3 A",1,10,,0,1,-35,0,40,Estimate. Part not chosen.
+Custom Pi and lidar mount (3D printed),1,25,,0,1,0,0,50,Placeholder. Replace with CAD mass.
+Pi and lidar cabling,1,6,,0,1,-10,0,55,Estimate.
