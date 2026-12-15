@@ -173,6 +173,7 @@ const PROJECTS = [
       items: [
         { src: "images/capstone-preliminary-design.png", alt: "Labeled SolidWorks render of the tiltrotor tricopter: two front tilt motors on the wing, a rear lift motor on the tail boom, a fuselage pod and a tail fin", caption: "Preliminary design (SolidWorks): two front tilt motors, one rear lift motor, a roughly 1.2 m wing, fuselage pod, tail boom and fin. Part labels are my reading of the CAD." },
         { src: "images/capstone-fuselage-cad.png", alt: "Two SolidWorks views of the fuselage pod: an open top view showing the payload window and shelves, and a side view showing the lattice ribs along the lower shell", caption: "Fuselage CAD: 2 mm shell in three sections, belly payload window, nose camera port, lattice ribs along the lower shell" },
+        { src: "images/capstone-proof-of-concept-bench.jpg", alt: "Team members working on the printed proof-of-concept fuselage on a bench, with wiring and electronics on top of it, propellers beside it, and a laptop running ground-station software", caption: "Proof-of-concept fuselage with electronics during the team bench test. This is the first prototype fuselage; a second is in progress. The wings and tail rods were not printed, because their CAD models were not finished in time to print, so I made preliminary holders that screw into the fuselage from the inside." },
       ],
     },
     sections: {
