@@ -1,0 +1,17 @@
+--- /home/timothy-cho/robot.launch.py.bak	2026-12-14 11:55:11.345726116 +0100
++++ /home/timothy-cho/ardu_ws/src/ardupilot_gz/ardupilot_gz_bringup/launch/robots/robot.launch.py	2026-12-14 11:55:11.368165694 +0100
+@@ -118,6 +118,14 @@
+     with open(sdf_file, "r") as infp:
+         robot_desc = infp.read()
+ 
++    # Resolve package:// URIs so sdformat_urdf can find nested models.
++    ardupilot_gazebo_models = os.path.join(
++        get_package_share_directory("ardupilot_gazebo"), "models"
++    )
++    robot_desc = robot_desc.replace(
++        "package://ardupilot_gazebo/models/", ardupilot_gazebo_models + "/"
++    )
++
+     robot_desc = robot_desc.replace(
+         "<fdm_port_in>9002</fdm_port_in>", f"<fdm_port_in>{control_port}</fdm_port_in>"
+     )

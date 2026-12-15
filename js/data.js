@@ -277,11 +277,11 @@ const PROJECTS = [
     result: { num: "−35.6%", label: "Prop-guard mass, v1 to v2 (CAD mass)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
-    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is under way; nothing has flown.",
+    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is under way and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
     role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build, soldering, and flight-controller bring-up.",
     timeframe: "Sep 2026 – Present",
     category: "Robotics",
-    tags: ["CAD", "SolidWorks", "FEA", "3D Printing", "Soldering"],
+    tags: ["CAD", "SolidWorks", "FEA", "3D Printing", "Soldering", "ArduPilot SITL", "ROS 2", "Gazebo"],
     status: "In Progress",
     featured: true,
     media: {
@@ -289,6 +289,11 @@ const PROJECTS = [
       items: [
         { src: "images/quadrotor-build-top.jpg", alt: "Top-down view of the carbon-fiber X frame on a soldering mat, with four brushless motors on the arms and each motor's three leads routed to a 4-in-1 ESC at the center", caption: "Top view, Dec 2026: 250 mm carbon-fiber frame with all four motors soldered to the Holybro Tekko32 4-in-1 ESC" },
         { src: "images/quadrotor-esc-power.jpg", alt: "Close-up of the 4-in-1 ESC with motor phase wires soldered to its pads, a black electrolytic capacitor, and the red and black XT60 battery leads soldered to the power pads", caption: "Power wiring: a 35 V 1000 µF capacitor soldered across the ESC's + and - battery pads, with the XT60 lead on the same pads and the motor phase leads on the outputs. Continuity, short, and polarity checks passed; no battery connected yet." },
+        { src: "images/quadrotor-sim-map-vs-walls.png", alt: "Plot of the Cartographer occupancy map drawn over the true maze walls in red, with the planned flight route in blue", caption: "Simulation: lidar map (black = occupied, white = free, grey = unknown) over the true maze walls (red) and the planned route (blue). Mapped cells sit a median 9 cm from a true wall, but only about a quarter of the true wall length was mapped." },
+        { src: "images/quadrotor-sim-map.png", alt: "Pixelated occupancy grid saved from Cartographer: black wall fragments, white free space, grey unknown", caption: "Simulation: the saved occupancy map (435 x 298 cells at 0.05 m per cell), enlarged 4x" },
+      ],
+      videos: [
+        { src: "videos/quadrotor-sim-maze-tour.mp4", poster: "videos/quadrotor-sim-maze-tour.jpg", caption: "Simulation only (not the real quadrotor): a scripted ArduPilot SITL flight through a 20 m maze in Gazebo, with the live 2D lidar scan and map building in RViz. The simulated drone still uses simulated GPS. First third of the recording trimmed." },
       ],
     },
     subProjects: ["quadrotor-prop-guard"],
@@ -307,12 +312,13 @@ const PROJECTS = [
       contribution: `Independent Project Lead on a solo build: component selection, full-assembly
         CAD in SolidWorks, a vibration-isolated flight-controller mount and 4-spoke TPU prop guards
         modeled from scratch, the prop-guard redesign and its FEA comparison, building and
-        soldering the hardware, and bringing up the flight controller.`,
+        soldering the hardware, bringing up the flight controller, design calculations, and a simulation with scripted
+        mapping flights.`,
       approach: `<strong>Where it stands (Dec 2026):</strong> the airframe is designed and built,
         all four motors and the XT60 battery lead are soldered to the 4-in-1 ESC, and ArduPilot
         Copter firmware is flashed to the flight controller. The flight controller is not yet
-        wired to the ESC, the first current-limited power-on (smoke test) has not been run, and
-        the motors have not spun, so nothing has flown.<br><br>
+        powered up, the first current-limited power-on (smoke test) has not been run, and
+        the motors have not spun, so the real quadrotor has not flown.<br><br>
         <strong>Power system:</strong> the four motors' phase leads, then a 35 V 1000 &micro;F
         capacitor and the XT60 lead, are soldered to the ESC's power pads. Before any
         battery goes near it, I checked every joint with a multimeter: each motor's pads connect
@@ -323,16 +329,35 @@ const PROJECTS = [
         came before the smoke test. Calibrations, the RC link, and the motor test are next.
         <br><br><strong>Planned:</strong> ArduPilot fusing IMU, optical-flow, and barometer
         readings for indoor position hold, with a ROS 2 companion computer for mission planning.
-        Neither is set up.<br><br><strong>Mechanical work:</strong> custom parts modeled from
+        Neither is set up on the real quadrotor.<br><br>
+        <strong>Design calculations (predictions, not measurements):</strong> a weight, center-of-gravity,
+        thrust and flight-time model built from datasheet masses and an assumed thrust coefficient
+        predicts about 498 g all-up weight and a thrust-to-weight ratio near 8.8 for the bare build,
+        and about 656 g and 6.7 with the planned Raspberry Pi and lidar payload. Hover flight time is
+        predicted at about 10.8 min and 6.8 min. Several component masses are estimates until I weigh
+        them, and I will compare the predictions to measured values after the first flights.<br><br>
+        <strong>Simulation (software only):</strong> to develop the mapping side before the hardware
+        flies, I built an ArduPilot software-in-the-loop simulation with ROS 2 Humble and Gazebo
+        Harmonic in an Ubuntu 22.04 container, with a simulated 2D lidar and Cartographer SLAM. I
+        wrote pymavlink scripts that fly planned routes through a 20 m maze, with the route legs
+        planned in code to stay at least 0.75 m from the walls. Three scripted flights ran as
+        planned. The simulated drone still navigates with simulated GPS, so this is a mapping
+        demonstration, not yet GPS-denied flight. The next step is feeding the SLAM pose to the
+        EKF with GPS off.<br><br><strong>Mechanical work:</strong> custom parts modeled from
         scratch rather than sourced, and a prop guard redesigned, printed in TPU, and compared by
         FEA (see the component write-up below).`,
       challenges: `<strong>A cable that would have shorted the board.</strong> The ESC ships with
         an 8-pin cable to the flight controller, but the two boards order their pins differently.
         Reading the socket labels off a close-up photo and beeping out the cable with a
         multimeter showed the battery-voltage wire sits at an end pin, so plugged in straight it
-        would land on the flight controller's ground or current-sense pin. I am re-pinning the
+        would land on the flight controller's ground or current-sense pin. I re-pinned the
         cable by signal name (ground, battery voltage, the four motor signals, telemetry, current)
-        and checking every wire before the board sees power.<br><br>
+        and verified every wire by continuity before the board saw power.<br><br>
+        <strong>Simulator setup.</strong> The simulated drone crashed on launch because a model path
+        used a package:// URI that the robot-state publisher could not resolve, and its meshes were
+        missing from Gazebo's search path. I patched the launch file and set the resource path (the
+        patch is in the repo). A manual flight then drove the drone into a wall, which is why the
+        flights are now scripted and the routes are checked for wall clearance.<br><br>
         <strong>No barometer on the flight controller.</strong> After flashing, Mission Planner
         reported zero absolute pressure, which matches ArduPilot's notes for this board: it has
         no working barometer. Altitude hold needs one, so an external I2C barometer on the
@@ -345,10 +370,14 @@ const PROJECTS = [
         capacitor, and battery lead soldered to the ESC with continuity, short, and polarity
         checks passed; ArduPilot flashed with the IMU reading in Mission Planner; and a prop-guard
         redesign from v1 to v2 that cut CAD mass 35.6% (77.1 g to 49.7 g), with an FEA stiffness
-        comparison below. <strong>Not done:</strong> the ESC-to-flight-controller connection, the
-        smoke test, calibrations, running the motors, and any flight. <strong>Next:</strong>
-        re-pin and connect the ESC cable, a current-limited smoke test, calibrations and a
-        props-off motor test, then an external barometer before altitude hold.`,
+        comparison below. <strong>Simulation:</strong> three scripted flights through the maze
+        ran as planned, and the saved lidar map is accurately placed (median 9 cm from the true
+        walls, 94% of mapped wall cells within 20 cm) but sparse, covering about 25% of the true
+        wall length. <strong>Not done:</strong> the smoke test, calibrations, running the
+        motors, any flight of the real quadrotor, and any measured check of the design
+        calculations. <strong>Next:</strong> a current-limited smoke test, calibrations and a
+        props-off motor test, then an external barometer before altitude hold; in simulation,
+        SLAM-based position with GPS off.`,
     },
   },
   {
