@@ -452,6 +452,9 @@ const PROJECTS = [
         <strong>v3 to v4:</strong> I questioned whether guarding the inboard side was necessary,
         and kept only the outer part of the ring, on three spokes, to save mass. Arm thickness also went from
         1.5 mm to 2 mm, because 1.5 mm looked likely to be too flexible in TPU.<br><br>
+        <strong>Print tolerance:</strong> on v4, the motor-mount slots are sized at 3.2 mm to give
+        M3 screws 0.2 mm diametral clearance, allowing for FDM print variation. The fit has not
+        been checked on a printed v4 yet.<br><br>
         <strong>FEA setup:</strong> SolidWorks Simulation static studies with large displacement
         on, TPU 95A as a linear-elastic material (E = 26 MPa, yield 18 MPa), the hub bolt holes
         and center bore fixed, and an inward force on a 10 x 10 mm patch of the rim halfway
