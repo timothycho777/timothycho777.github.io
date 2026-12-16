@@ -279,7 +279,7 @@ const PROJECTS = [
     result: { num: "−35.6%", label: "Prop-guard mass, v1 to v2 (CAD mass)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
-    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is under way and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
+    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, a soldered power system, and ArduPilot flashed to the flight controller. Props-off bench bring-up is largely done (motor outputs, radio link, failsafe tests) and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
     role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build, soldering, and flight-controller bring-up.",
     timeframe: "Sep 2026 – Present",
     category: "Robotics",
@@ -303,7 +303,7 @@ const PROJECTS = [
       "SolidWorks render of the full 250mm airframe assembly",
       "Photos of the printed TPU 4-spoke prop guards and the vibration-isolated FC mount",
       "Photo of the re-pinned ESC-to-FC cable and the mounted flight controller",
-      "Smoke-test setup photo, then the props-off motor test",
+      "Bench-supply setup photo and the ESC telemetry RPM screenshots, then the battery smoke test",
       "A weighed (not CAD) mass of the printed v2 guard",
     ],
     sections: {
@@ -317,10 +317,11 @@ const PROJECTS = [
         soldering the hardware, bringing up the flight controller, design calculations, and a simulation with scripted
         mapping flights.`,
       approach: `<strong>Where it stands (Dec 2026):</strong> the airframe is designed and built,
-        all four motors and the XT60 battery lead are soldered to the 4-in-1 ESC, and ArduPilot
-        Copter firmware is flashed to the flight controller. The flight controller is not yet
-        powered up, the first current-limited power-on (smoke test) has not been run, and
-        the motors have not spun, so the real quadrotor has not flown.<br><br>
+        all four motors and the XT60 battery lead are soldered to the 4-in-1 ESC, the receiver is
+        soldered to the flight controller, and ArduPilot Copter is flashed and configured. On
+        2026-12-15 I powered it for the first time from a current-limited bench supply with the
+        propellers off and worked through bring-up. No LiPo battery has been connected yet, no
+        propellers have been fitted, and the real quadrotor has not flown.<br><br>
         <strong>Power system:</strong> the four motors' phase leads, then a 35 V 1000 &micro;F
         capacitor and the XT60 lead, are soldered to the ESC's power pads. Before any
         battery goes near it, I checked every joint with a multimeter: each motor's pads connect
@@ -328,7 +329,20 @@ const PROJECTS = [
         the battery-lead polarity is correct.<br><br>
         <strong>Flight controller:</strong> ArduPilot Copter is flashed over USB in DFU mode, and
         Mission Planner connects and reads the IMU. No battery was needed for this step, so it
-        came before the smoke test. Calibrations, the RC link, and the motor test are next.
+        came before the first power-up.<br><br>
+        <strong>Bench bring-up (props off, Dec 15 2026):</strong> I powered the drone from a bench
+        supply at 14.8 V with a 1 A limit; there was no smoke or heat and idle draw was 0.08 A.
+        Then, in order: fixed a configuration fault that left all four motors beeping (the frame
+        class was unset, so no motor signal was sent), remapped the motor order in software after
+        working out ArduPilot's test order, completed accelerometer and level calibrations,
+        soldered and bound the ELRS receiver and calibrated the radio, and set arm and
+        emergency-stop switches. All four motors first spun the same way; a software reversal had
+        no effect, so I swapped two phase wires on two motors and confirmed the directions match
+        a Quad X layout. I tested radio-loss failsafe (disarmed and armed) and the emergency
+        stop, and read the ESC telemetry: with no propellers, the four motors' RPM agreed within
+        about 2% at every valid throttle level from 5% to 75%. The log, parameter file and RPM
+        data are in the <a href="https://github.com/timothycho777/timothycho777.github.io/tree/main/bring-up" target="_blank" rel="noopener">bring-up folder</a>
+        of the portfolio repository.
         <br><br><strong>Planned:</strong> ArduPilot fusing IMU, optical-flow, and barometer
         readings for indoor position hold, with a ROS 2 companion computer for mission planning.
         Neither is set up on the real quadrotor.<br><br>
@@ -360,6 +374,13 @@ const PROJECTS = [
         missing from Gazebo's search path. I patched the launch file and set the resource path (the
         patch is in the repo). A manual flight then drove the drone into a wall, which is why the
         flights are now scripted and the routes are checked for wall clearance.<br><br>
+        <strong>Bench-supply readings that were not real.</strong> While comparing motor speeds, the
+        RPM at 50% and 75% throttle came out lower than at the step below, and the ESCs reported
+        5.4 V and 8.3 V instead of about 14 V. The bench supply had hit its current limit and let
+        its voltage collapse, so those readings were wrong. I discarded them, raised the limit,
+        and repeated the readings, which came out clean. Propellers will draw far more current
+        than the bare motors, so this supply cannot be used for props-on tests; those need a
+        LiPo.<br><br>
         <strong>No barometer on the flight controller.</strong> After flashing, Mission Planner
         reported zero absolute pressure, which matches ArduPilot's notes for this board: it has
         no working barometer. Altitude hold needs one, so an external I2C barometer on the
@@ -370,15 +391,18 @@ const PROJECTS = [
         against a physical test.`,
       results: `In progress. <strong>Done:</strong> airframe CAD and built hardware; motors,
         capacitor, and battery lead soldered to the ESC with continuity, short, and polarity
-        checks passed; ArduPilot flashed with the IMU reading in Mission Planner; and a prop-guard
+        checks passed; ArduPilot flashed, configured and calibrated, with the IMU reading in Mission Planner;
+        a props-off bench bring-up (motor outputs and directions, radio link, arming, radio
+        failsafe and emergency-stop tests, and four-motor RPM within about 2%); and a prop-guard
         redesign from v1 to v2 that cut CAD mass 35.6% (77.1 g to 49.7 g), with an FEA stiffness
         comparison below. <strong>Simulation:</strong> three scripted flights through the maze
         ran as planned, and the saved lidar map is accurately placed (median 9 cm from the true
         walls, 94% of mapped wall cells within 20 cm) but sparse, covering about 25% of the true
-        wall length. <strong>Not done:</strong> the smoke test, calibrations, running the
-        motors, any flight of the real quadrotor, and any measured check of the design
-        calculations. <strong>Next:</strong> a current-limited smoke test, calibrations and a
-        props-off motor test, then an external barometer before altitude hold; in simulation,
+        wall length. <strong>Not done:</strong> a LiPo battery smoke test, any props-on
+        test, the external barometer, battery calibration, any flight of the real quadrotor, and
+        any measured check of the design calculations. <strong>Next:</strong> a LiPo smoke test
+        with propellers off, then a restrained props-on spin test, and an external barometer
+        before altitude hold; in simulation,
         SLAM-based position with GPS off.`,
     },
   },
