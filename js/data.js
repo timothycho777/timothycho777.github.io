@@ -433,8 +433,8 @@ const PROJECTS = [
       items: [
         { src: "images/quadrotor-guard-v1-cad.jpg", alt: "SolidWorks isometric view of prop guard v1: a tall straight-sided duct wall with four spokes and a diamond-shaped motor mount", caption: "Prop guard v1: tall straight wall, 4 spokes, diamond motor mount (77.09 g)" },
         { src: "images/quadrotor-guard-v2-cad.jpg", alt: "SolidWorks isometric view of prop guard v2: a shorter duct wall with a lipped rim, four spokes, and a round motor mount", caption: "Prop guard v2: shorter wall with a lipped rim, 4 spokes, round motor mount (49.65 g)" },
-        { src: "images/quadrotor-guard-v3-cad.jpg", alt: "SolidWorks isometric view of the quadrotor assembly with four v3 prop guards, each a shallow full ring on spokes", caption: "v3 on the airframe: a shallower, lighter full ring (13.02 g sliced)" },
-        { src: "images/quadrotor-guard-v4-cad.jpg", alt: "SolidWorks isometric view of the quadrotor assembly with four v4 prop guards, each an arc open toward the frame", caption: "v4: the inboard section removed, leaving an outer arc (10.31 g sliced). CAD only, not yet printed." },
+        { src: "images/quadrotor-guard-v3-cad.jpg", alt: "SolidWorks isometric view of prop guard v3: a shallow, thin full ring with four spokes and a round motor mount with slotted holes", caption: "Prop guard v3: shallower, thinner full ring, 4 spokes (13.02 g sliced)" },
+        { src: "images/quadrotor-guard-v4-cad.jpg", alt: "SolidWorks isometric view of prop guard v4: an open arc on three spokes with a slotted motor mount", caption: "Prop guard v4: open outer arc on 3 spokes (10.31 g sliced). CAD only, not yet printed." },
         { src: "images/quadrotor-guard-v1-fea-disp-0p5N.jpg", alt: "SolidWorks Simulation displacement plot of prop guard v1 under a 0.5 N inward load on the rim between two spokes", caption: "v1 displacement under a 0.5 N inward load between two spokes (max 7.41 mm; deformation drawn at 2.4x)" },
         { src: "images/quadrotor-guard-v1-fea-stress-0p5N.jpg", alt: "SolidWorks Simulation von Mises stress plot of prop guard v1 under a 0.5 N load, with peak stress at the spoke roots near the hub", caption: "v1 von Mises stress, same load (peak about 0.37 MPa vs. 18 MPa yield)" },
         { src: "images/quadrotor-guard-v2-fea-disp-0p5N.jpg", alt: "SolidWorks Simulation displacement plot of prop guard v2 under a 0.5 N inward load on the rim between two spokes", caption: "v2 displacement under the same 0.5 N load (max 9.06 mm; true scale)" },
@@ -450,7 +450,7 @@ const PROJECTS = [
         diamond one with slotted holes. Both versions keep four spokes.<br><br>
         <strong>v2 to v3:</strong> reduced size and weight again.<br><br>
         <strong>v3 to v4:</strong> I questioned whether guarding the inboard side was necessary,
-        and kept only the outer part of the ring to save mass. Arm thickness also went from
+        and kept only the outer part of the ring, on three spokes, to save mass. Arm thickness also went from
         1.5 mm to 2 mm, because 1.5 mm looked likely to be too flexible in TPU.<br><br>
         <strong>FEA setup:</strong> SolidWorks Simulation static studies with large displacement
         on, TPU 95A as a linear-elastic material (E = 26 MPa, yield 18 MPa), the hub bolt holes
