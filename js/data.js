@@ -276,10 +276,10 @@ const PROJECTS = [
   {
     id: "quadrotor",
     thumb: { src: "images/thumbs/quadrotor.jpg", alt: "Top-down view of the carbon-fiber quadrotor frame with four motors soldered to the 4-in-1 ESC" },
-    result: { num: "−35.6%", label: "Prop-guard mass, v1 to v2 (CAD mass)" },
+    result: { num: "−81%", label: "Prop-guard mass, v1 to v4 (slicer estimate)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
-    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a redesigned and FEA-compared 3D-printed prop guard, a soldered power system, and ArduPilot flashed to the flight controller. Props-off bench bring-up is largely done (motor outputs, radio link, failsafe tests) and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
+    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a 3D-printed prop guard iterated through four versions, a soldered power system, and ArduPilot flashed to the flight controller. Props-off bench bring-up is largely done (motor outputs, radio link, failsafe tests) and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
     role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build, soldering, and flight-controller bring-up.",
     timeframe: "Sep 2026 – Present",
     category: "Robotics",
@@ -397,16 +397,16 @@ const PROJECTS = [
         no working barometer. Altitude hold needs one, so an external I2C barometer on the
         board's SDA/SCL pads has to go in first.<br><br>
         <strong>Prop-guard weight.</strong> The printed v2 guard fits the frame after iterative
-        tolerance corrections, but it is heavier than I want, so a lighter iteration is planned.
-        Its mass numbers so far come from CAD, not a scale, and the FEA has not been checked
-        against a physical test.`,
+        tolerance corrections, but it was heavier than I wanted. I designed two lighter versions
+        (v3 and v4), so far compared only by slicer estimate; neither has been printed or
+        analyzed yet (see the component write-up below).`,
       results: `In progress. <strong>Done:</strong> airframe CAD and built hardware; motors,
         capacitor, and battery lead soldered to the ESC with continuity, short, and polarity
         checks passed; ArduPilot flashed, configured and calibrated, with the IMU reading in Mission Planner;
         a props-off bench bring-up (motor outputs and directions, radio link, arming, radio
-        failsafe and emergency-stop tests, and four-motor RPM within about 2%); and a prop-guard
-        redesign from v1 to v2 that cut CAD mass 35.6% (77.1 g to 49.7 g), with an FEA stiffness
-        comparison below. <strong>Simulation:</strong> three scripted flights through the maze
+        failsafe and emergency-stop tests, and four-motor RPM within about 2%); and a prop guard
+        iterated from v1 to v4 (sliced mass down 81%, 55.7 g to 10.3 g per guard; v1 and v2 also
+        compared by FEA). <strong>Simulation:</strong> three scripted flights through the maze
         ran as planned, and the saved lidar map is accurately placed (median 9 cm from the true
         walls, 94% of mapped wall cells within 20 cm) but sparse, covering about 25% of the true
         wall length. <strong>Not done:</strong> a LiPo battery smoke test, any props-on
@@ -419,13 +419,13 @@ const PROJECTS = [
   },
   {
     id: "quadrotor-prop-guard",
-    name: "Prop Guard Redesign and FEA (v1 to v2)",
+    name: "Prop Guard Redesign (v1 to v4)",
     course: "Quadrotor component",
     isSubProject: true,
     parent: "quadrotor",
-    oneLiner: "Redesigned the 3D-printed TPU prop guard to cut CAD mass 35.6%, then compared v1 and v2 with large-displacement FEA in SolidWorks Simulation.",
+    oneLiner: "Iterated a 3D-printed prop guard through four CAD versions, cutting sliced mass 81% (55.7 g to 10.3 g per guard). v1 and v2 are also compared with large-displacement FEA.",
     role: "Solo: CAD, simulation setup, and analysis",
-    timeframe: "Oct 2026",
+    timeframe: "Oct – Dec 2026",
     tags: ["CAD", "SolidWorks", "FEA", "3D Printing"],
     status: "In Progress",
     media: {
@@ -433,6 +433,8 @@ const PROJECTS = [
       items: [
         { src: "images/quadrotor-guard-v1-cad.jpg", alt: "SolidWorks isometric view of prop guard v1: a tall straight-sided duct wall with four spokes and a diamond-shaped motor mount", caption: "Prop guard v1: tall straight wall, 4 spokes, diamond motor mount (77.09 g)" },
         { src: "images/quadrotor-guard-v2-cad.jpg", alt: "SolidWorks isometric view of prop guard v2: a shorter duct wall with a lipped rim, four spokes, and a round motor mount", caption: "Prop guard v2: shorter wall with a lipped rim, 4 spokes, round motor mount (49.65 g)" },
+        { src: "images/quadrotor-guard-v3-cad.jpg", alt: "SolidWorks isometric view of the quadrotor assembly with four v3 prop guards, each a shallow full ring on spokes", caption: "v3 on the airframe: a shallower, lighter full ring (13.02 g sliced)" },
+        { src: "images/quadrotor-guard-v4-cad.jpg", alt: "SolidWorks isometric view of the quadrotor assembly with four v4 prop guards, each an arc open toward the frame", caption: "v4: the inboard section removed, leaving an outer arc (10.31 g sliced). CAD only, not yet printed." },
         { src: "images/quadrotor-guard-v1-fea-disp-0p5N.jpg", alt: "SolidWorks Simulation displacement plot of prop guard v1 under a 0.5 N inward load on the rim between two spokes", caption: "v1 displacement under a 0.5 N inward load between two spokes (max 7.41 mm; deformation drawn at 2.4x)" },
         { src: "images/quadrotor-guard-v1-fea-stress-0p5N.jpg", alt: "SolidWorks Simulation von Mises stress plot of prop guard v1 under a 0.5 N load, with peak stress at the spoke roots near the hub", caption: "v1 von Mises stress, same load (peak about 0.37 MPa vs. 18 MPa yield)" },
         { src: "images/quadrotor-guard-v2-fea-disp-0p5N.jpg", alt: "SolidWorks Simulation displacement plot of prop guard v2 under a 0.5 N inward load on the rim between two spokes", caption: "v2 displacement under the same 0.5 N load (max 9.06 mm; true scale)" },
@@ -446,6 +448,10 @@ const PROJECTS = [
       approach: `<strong>Design changes, v1 to v2:</strong> a much shorter duct wall, a lipped rim
         profile, filleted spoke-to-rim junctions, and a round motor-mount hub in place of the
         diamond one with slotted holes. Both versions keep four spokes.<br><br>
+        <strong>v2 to v3:</strong> reduced size and weight again.<br><br>
+        <strong>v3 to v4:</strong> I questioned whether guarding the inboard side was necessary,
+        and kept only the outer part of the ring to save mass. Arm thickness also went from
+        1.5 mm to 2 mm, because 1.5 mm looked likely to be too flexible in TPU.<br><br>
         <strong>FEA setup:</strong> SolidWorks Simulation static studies with large displacement
         on, TPU 95A as a linear-elastic material (E = 26 MPa, yield 18 MPa), the hub bolt holes
         and center bore fixed, and an inward force on a 10 x 10 mm patch of the rim halfway
@@ -457,7 +463,19 @@ const PROJECTS = [
         treat the 2 N runs as the edge of the reliable range. Peak stress also sits at the spoke
         roots next to the fixed hub holes, where fixtures create artificial hot spots, so I read
         stress along the spokes and have not yet run a mesh-convergence check.`,
-      results: `<strong>Mass (CAD mass properties, not weighed):</strong> 77.09 g to 49.65 g
+      results: `<strong>Sliced mass per guard, v1 to v4</strong> (Bambu Studio estimate in PLA with identical
+        settings: 3 wall loops, 15% gyroid infill; not weighed):
+        <table class="rpm-table">
+          <thead><tr><th>Version</th><th>Per guard</th><th>Four guards</th></tr></thead>
+          <tbody>
+            <tr><td>v1</td><td>55.74 g</td><td>223 g</td></tr>
+            <tr><td>v2</td><td>37.08 g</td><td>148 g</td></tr>
+            <tr><td>v3</td><td>13.02 g</td><td>52 g</td></tr>
+            <tr><td>v4</td><td>10.31 g</td><td>41 g</td></tr>
+          </tbody>
+        </table>
+        <br><br><strong>v1 to v2 CAD mass</strong> (SolidWorks mass properties, so it differs from
+        the sliced figures): 77.09 g to 49.65 g
         (-35.6%). Volume -35.6%, surface area -29.3%.<br><br>
         <strong>FEA, max displacement / peak stress at the same load:</strong><br>
         0.5 N: v1 7.41 mm / 0.37 MPa &middot; v2 9.06 mm / 0.56 MPa<br>
@@ -468,8 +486,9 @@ const PROJECTS = [
         below the 18 MPa yield strength at every load I ran.`,
       takeaways: `A linear-elastic model of a hyperelastic printed material is good for comparing
         two designs, not for predicting failure, so I am presenting these as design-to-design
-        comparisons. The printed v2 fits the frame but still feels heavy, so I plan a lighter
-        iteration next. A physical check is also planned: hang known weights on the rim of the
+        comparisons. The FEA covers v1 and v2 only. The open arc in v4 gives up
+        inboard protection and leaves two free ends, so it still needs a printed fit check, a
+        blade-clearance check and a stiffness test. A physical check is also planned: hang known weights on the rim of the
         printed guard and compare the measured deflection with the 7.4 mm (v1) and 9.1 mm (v2)
         predicted at 0.5 N.`,
     },
