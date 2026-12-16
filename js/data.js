@@ -343,6 +343,17 @@ const PROJECTS = [
         about 2% at every valid throttle level from 5% to 75%. The log, parameter file and RPM
         data are in the <a href="https://github.com/timothycho777/timothycho777.github.io/tree/main/bring-up" target="_blank" rel="noopener">bring-up folder</a>
         of the portfolio repository.
+        <table class="rpm-table">
+          <caption>Unloaded ESC telemetry RPM, props off (readings where the bench supply hit its current limit are excluded)</caption>
+          <thead><tr><th>Throttle</th><th>Mean RPM</th><th>Spread, slowest to fastest</th></tr></thead>
+          <tbody>
+            <tr><td>5%</td><td>2,229</td><td>1.1%</td></tr>
+            <tr><td>10%</td><td>3,988</td><td>1.8%</td></tr>
+            <tr><td>25%</td><td>9,153</td><td>1.3%</td></tr>
+            <tr><td>50%</td><td>17,316</td><td>1.7%</td></tr>
+            <tr><td>75%</td><td>26,263</td><td>2.1%</td></tr>
+          </tbody>
+        </table>
         <br><br><strong>Planned:</strong> ArduPilot fusing IMU, optical-flow, and barometer
         readings for indoor position hold, with a ROS 2 companion computer for mission planning.
         Neither is set up on the real quadrotor.<br><br>

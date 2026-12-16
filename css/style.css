@@ -832,3 +832,9 @@ footer {
 .proj-prose .trade-table th, .proj-prose .trade-table td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border, rgba(128,128,128,0.3)); }
 .proj-prose .trade-table td:last-child, .proj-prose .trade-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .proj-prose .trade-table tbody tr:first-child td { font-weight: 600; }
+
+/* Measured-data table on project pages (numeric columns right-aligned) */
+.proj-prose .rpm-table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 0.9rem 0 1rem; font-size: 0.92rem; }
+.proj-prose .rpm-table caption { text-align: left; color: var(--ink-faint); font-size: 0.82rem; padding-bottom: 0.4rem; }
+.proj-prose .rpm-table th, .proj-prose .rpm-table td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border, rgba(128,128,128,0.3)); }
+.proj-prose .rpm-table th:not(:first-child), .proj-prose .rpm-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
