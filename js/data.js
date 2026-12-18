@@ -279,7 +279,7 @@ const PROJECTS = [
     result: { num: "−81%", label: "Prop-guard mass, v1 to v4 (slicer estimate)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
-    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a 3D-printed prop guard iterated through four versions, a soldered power system, and ArduPilot flashed to the flight controller. Props-off bench bring-up is largely done (motor outputs, radio link, failsafe tests) and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
+    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a 3D-printed prop guard iterated through four versions, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is largely done (motor outputs, radio link, failsafe tests, a first LiPo connection, and a hand-held arm test with propellers fitted) and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
     role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build, soldering, and flight-controller bring-up.",
     timeframe: "Sep 2026 – Present",
     category: "Robotics",
@@ -297,6 +297,7 @@ const PROJECTS = [
       ],
       videos: [
         { src: "videos/quadrotor-sim-maze-tour.mp4", poster: "videos/quadrotor-sim-maze-tour.jpg", caption: "Simulation only (not the real quadrotor): a scripted ArduPilot SITL flight through a 20 m maze in Gazebo, with the live 2D lidar scan and map building in RViz. The simulated drone still uses simulated GPS. First third of the recording trimmed." },
+        { src: "videos/quadrotor-arm-test-2026-12-17.mp4", poster: "videos/quadrotor-arm-test-2026-12-17.jpg", caption: "Real quadrotor, 2026-12-17 (sound removed): armed from the transmitter's SA switch on a LiPo with propellers fitted and guards on, held in my hand with the motors spinning. This is not a flight. Later props-on tests will be restrained or tethered." },
       ],
     },
     subProjects: ["quadrotor-prop-guard"],
@@ -304,7 +305,7 @@ const PROJECTS = [
       "SolidWorks render of the full 250mm airframe assembly",
       "Photos of the printed TPU 4-spoke prop guards and the vibration-isolated FC mount",
       "Photo of the re-pinned ESC-to-FC cable and the mounted flight controller",
-      "Bench-supply setup photo and the ESC telemetry RPM screenshots, then the battery smoke test",
+      "Bench-supply setup photo and the ESC telemetry RPM screenshots, and the first LiPo connection (flight-controller voltage next to the multimeter reading)",
       "A weighed (not CAD) mass of the printed v2 guard",
     ],
     sections: {
@@ -321,8 +322,10 @@ const PROJECTS = [
         all four motors and the XT60 battery lead are soldered to the 4-in-1 ESC, the receiver is
         soldered to the flight controller, and ArduPilot Copter is flashed and configured. On
         2026-12-15 I powered it for the first time from a current-limited bench supply with the
-        propellers off and worked through bring-up. No LiPo battery has been connected yet, no
-        propellers have been fitted, and the real quadrotor has not flown.<br><br>
+        propellers off and worked through bring-up. On 2026-12-17 I connected a LiPo battery
+        for the first time (propellers off, voltage reading checked against a multimeter), then
+        armed the quadrotor from the transmitter with propellers fitted while holding it in my
+        hand. The real quadrotor has not flown.<br><br>
         <strong>Power system:</strong> the four motors' phase leads, then a 35 V 1000 &micro;F
         capacitor and the XT60 lead, are soldered to the ESC's power pads. Before any
         battery goes near it, I checked every joint with a multimeter: each motor's pads connect
@@ -395,8 +398,17 @@ const PROJECTS = [
         LiPo.<br><br>
         <strong>No barometer on the flight controller.</strong> After flashing, Mission Planner
         reported zero absolute pressure, which matches ArduPilot's notes for this board: it has
-        no working barometer. Altitude hold needs one, so an external I2C barometer on the
-        board's SDA/SCL pads has to go in first.<br><br>
+        no working barometer. Altitude hold needs one, so on 2026-12-17 I wired an external
+        MS5611 barometer module to the board's SDA/SCL pads. After checking continuity, voltages
+        and several parameter settings, ArduPilot still never detected it, so I removed it. Height
+        and position sensing will come from a combined optical-flow and rangefinder module before
+        any indoor-hover work; the first flights will be Stabilize mode only.<br><br>
+        <strong>A leftover debug setting hid the battery reading.</strong> After the barometer
+        debugging, Mission Planner showed 0 V from the battery and no ESC telemetry, even though a
+        multimeter showed 15.25 V at the ESC and the wiring checked out. A barometer probe setting
+        I had changed while debugging was still set; after I reset it the voltage read 15.29 V
+        against 15.25 V on the multimeter. The lesson: revert debug settings when a debugging
+        attempt ends.<br><br>
         <strong>Prop-guard weight.</strong> The printed v2 guard fits the frame after iterative
         tolerance corrections, but it was heavier than I wanted. I designed two lighter versions
         (v3 and v4), so far compared only by slicer estimate; neither has been printed or
@@ -404,17 +416,18 @@ const PROJECTS = [
       results: `In progress. <strong>Done:</strong> airframe CAD and built hardware; motors,
         capacitor, and battery lead soldered to the ESC with continuity, short, and polarity
         checks passed; ArduPilot flashed, configured and calibrated, with the IMU reading in Mission Planner;
-        a props-off bench bring-up (motor outputs and directions, radio link, arming, radio
+        a first LiPo connection with propellers off (the flight controller's voltage reading within 0.04 V of a multimeter); a hand-held arm test with propellers fitted (video below); a props-off bench bring-up (motor outputs and directions, radio link, arming, radio
         failsafe and emergency-stop tests, and four-motor RPM within about 2%); and a prop guard
         iterated from v1 to v4 (sliced mass down 81%, 55.7 g to 10.3 g per guard; v1 and v2 also
         compared by FEA). <strong>Simulation:</strong> three scripted flights through the maze
         ran as planned, and the saved lidar map is accurately placed (median 9 cm from the true
         walls, 94% of mapped wall cells within 20 cm) but sparse, covering about 25% of the true
-        wall length. <strong>Not done:</strong> a LiPo battery smoke test, any props-on
-        test, the external barometer, battery calibration, any flight of the real quadrotor, and
-        any measured check of the design calculations. <strong>Next:</strong> a LiPo smoke test
-        with propellers off, then a restrained props-on spin test, and an external barometer
-        before altitude hold; in simulation,
+        wall length. <strong>Not done:</strong> charging the pack with my charger (it would not
+        detect the balance lead), a restrained or tethered props-on test, a working height
+        sensor, battery current calibration, any flight of the real quadrotor, and any measured
+        check of the design calculations. <strong>Next:</strong> charge the pack,
+        weigh the build, then short tethered Stabilize hops, and an optical-flow and rangefinder
+        module before any indoor hover; in simulation,
         SLAM-based position with GPS off.`,
     },
   },

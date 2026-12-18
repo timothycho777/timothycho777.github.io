@@ -58,4 +58,5 @@ ESC telemetry RPM for each motor at fixed throttle, no props. Valid levels only 
 - After the fix: HUD 15.2874 V against 15.25 V on the multimeter, so `BATT_VOLT_MULT` stays 11. ESC voltages 14.79, 14.86, 14.86 and 14.86 V (about 0.4 V below the HUD), idle ESC temperatures 32, 29, 25 and 37 C. ESC current stayed a flat offset (72.2 to 72.4) and is not real motor current. `BATT_CAPACITY` set to 1500.
 - Brief motor spin on the pack, props off (user-reported): little voltage sag, ESCs, motors and XT60 stayed cool. RPM was not recorded.
 - Still open: charge the pack properly, weigh the build, write the pre-flight checklist, choose and tether a flight space. Props stay off until those are done.
+- Video (sound removed): `videos/quadrotor-arm-test-2026-12-17.mp4`, the quadrotor armed from the SA switch on a LiPo with propellers fitted and guards on, held in the hand. Not a flight. The controller disarmed itself after roughly 10 s with the throttle at zero, most likely the default auto-disarm (`DISARM_DELAY`), to be confirmed in the log. The user also reported the left (throttle) stick seemed not to respond; under investigation, props off.
 
