@@ -50,3 +50,12 @@ ESC telemetry RPM for each motor at fixed throttle, no props. Valid levels only 
 - A HiLetgo GY-63 (MS5611) barometer was wired to the flight controller's SDA and SCL pads (3.3 V, GND). Continuity on all four wires, 3.3 V at the module and at the pads, and the module LED all checked out. `BARO_PROBE_EXT` = 4 and then 8191, with `BARO_PRIMARY` = 1 and full power cycles, still left `press_abs` and `press_abs2` at 0, so ArduPilot never detected it. The root cause was not found (the module alone was not tested on a Raspberry Pi). It was removed from the drone on 2026-12-17.
 - Decision: use a MicoAir MTF-01 (optical flow plus 8 m rangefinder) for height and position sensing instead. It is not needed until the indoor-hover gate. It would use UART3. Whether ArduPilot arms and runs AltHold with a rangefinder as the only height source and no barometer is not yet verified.
 - First flights need no height sensor: Stabilize mode only, tethered, guards on, short hops of about 10 cm.
+
+## 2026-12-17 (night): first LiPo connection, props off
+
+- A CNHL 1500 mAh 4S pack (15.26 V on the multimeter, about storage level) was connected to the drone for a few seconds in a LiPo bag, props off. No smoke, smell or heat. 15.25 V at the ESC battery pads. The ISDT 608PD would not charge the pack (it did not detect the balance lead), so the pack was used as received; charging is unresolved.
+- Mission Planner first showed `Bat1` 0.00 V and no ESC telemetry. `BATT_MONITOR` 4, `BATT_VOLT_PIN` 11, `BATT_VOLT_MULT` 11 and `BATT_CURR_PIN` 13 were unchanged, the ESC-to-FC VBAT wire beeped, and 15.2 V reached the FC's VCC pin. `BARO_PROBE_EXT` was still 8191 from the barometer debugging, and the HUD showed "Config Error: Baro: unable to calibrate". After setting it back to its default and power cycling, the readings returned. The mechanism is not known; lesson: revert debug parameters when a debug attempt ends.
+- After the fix: HUD 15.2874 V against 15.25 V on the multimeter, so `BATT_VOLT_MULT` stays 11. ESC voltages 14.79, 14.86, 14.86 and 14.86 V (about 0.4 V below the HUD), idle ESC temperatures 32, 29, 25 and 37 C. ESC current stayed a flat offset (72.2 to 72.4) and is not real motor current. `BATT_CAPACITY` set to 1500.
+- Brief motor spin on the pack, props off (user-reported): little voltage sag, ESCs, motors and XT60 stayed cool. RPM was not recorded.
+- Still open: charge the pack properly, weigh the build, write the pre-flight checklist, choose and tether a flight space. Props stay off until those are done.
+
