@@ -41,5 +41,12 @@ ESC telemetry RPM for each motor at fixed throttle, no props. Valid levels only 
 
 - Battery-powered smoke test with a real LiPo (props off).
 - Set `BATT_CAPACITY` to 1500 (file shows the 3300 default) and check `BATT_AMP_PERVLT` and `BATT_VOLT_MULT` against measurements.
-- External barometer, LiPo bag, straps.
+- LiPo bag, straps.
+- Height sensing: see the 2026-12-17 entry below (external barometer removed).
 - Re-check the faint crackle heard on motor B during an early motor test at the first props-on test.
+
+## 2026-12-17: external barometer removed, MTF-01 planned
+
+- A HiLetgo GY-63 (MS5611) barometer was wired to the flight controller's SDA and SCL pads (3.3 V, GND). Continuity on all four wires, 3.3 V at the module and at the pads, and the module LED all checked out. `BARO_PROBE_EXT` = 4 and then 8191, with `BARO_PRIMARY` = 1 and full power cycles, still left `press_abs` and `press_abs2` at 0, so ArduPilot never detected it. The root cause was not found (the module alone was not tested on a Raspberry Pi). It was removed from the drone on 2026-12-17.
+- Decision: use a MicoAir MTF-01 (optical flow plus 8 m rangefinder) for height and position sensing instead. It is not needed until the indoor-hover gate. It would use UART3. Whether ArduPilot arms and runs AltHold with a rangefinder as the only height source and no barometer is not yet verified.
+- First flights need no height sensor: Stabilize mode only, tethered, guards on, short hops of about 10 cm.
