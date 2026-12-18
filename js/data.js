@@ -331,7 +331,7 @@ const PROJECTS = [
         instead of on top, I designed four landing legs in SolidWorks. The pack measures about
         27 mm tall and I wanted at least 15 to 20 mm of clearance between it and the floor, so
         each leg is 47 mm tall (27 mm plus 20 mm), leaned 15 degrees from vertical for a slightly
-        wider footprint. The four legs together come to 12.16 g (slicer estimate, not weighed),
+        wider footprint. The four legs together come to 13.8 g (slicer estimate, not weighed),
         within the 10 to 20 g placeholder I had put in the weight budget. The first prints will
         be PLA, since that is the filament I have on hand. The legs have not been tested on the
         quadrotor, and the strap and any foam pad under the pack will take a few millimetres of
