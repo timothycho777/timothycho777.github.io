@@ -1,6 +1,6 @@
 # Quadrotor bring-up log
 
-Dated record of bringing up the real 250 mm quadrotor (props off, bench supply). Nothing here is flight data. The drone has not flown.
+Dated record of bringing up the real 250 mm quadrotor (props off, bench supply, then LiPo). Nothing here is flight data. A first short manual flight was filmed on 2026-12-19 (entry at the bottom); its flight log has not been analysed.
 
 ## Files
 
@@ -59,4 +59,10 @@ ESC telemetry RPM for each motor at fixed throttle, no props. Valid levels only 
 - Brief motor spin on the pack, props off (user-reported): little voltage sag, ESCs, motors and XT60 stayed cool. RPM was not recorded.
 - Still open: charge the pack properly, weigh the build, write the pre-flight checklist, choose and tether a flight space. Props stay off until those are done.
 - Video (sound removed): `videos/quadrotor-arm-test-2026-12-17.mp4`, the quadrotor armed from the SA switch on a LiPo with propellers fitted and guards on, held in the hand. Not a flight. The controller disarmed itself after roughly 10 s with the throttle at zero, most likely the default auto-disarm (`DISARM_DELAY`), to be confirmed in the log. The user also reported the left (throttle) stick seemed not to respond; under investigation, props off.
+
+## 2026-12-19: landing legs fitted and first short manual flight (video)
+
+- The four landing legs (designed 2026-12-18, 47 mm tall, leaned 15 degrees from vertical, 13.8 g total slicer estimate, printed in PLA) are fitted, and the battery hangs under the frame (photo: `images/quadrotor-on-landing-legs-2026-12-18.jpg`). Printed clearance and leg mass have not been measured yet.
+- Video (sound removed): `videos/quadrotor-first-flight-2026-12-19.mp4`. A few seconds, flown by hand from the transmitter in a room. It rose off the floor and crossed the room, and was landed early because it was not clear where it would go. Filmed low and handheld, so it shows no usable height, drift or vibration data. This is a first brief flight, not a hover test; no altitude or position hold was used.
+- Not yet done: review the DataFlash log from the flight (vibration, drift direction), redo the level calibration if it drifts, confirm the pack was charged, weigh the build.
 

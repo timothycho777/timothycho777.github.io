@@ -279,7 +279,7 @@ const PROJECTS = [
     result: { num: "−81%", label: "Prop-guard mass, v1 to v4 (slicer estimate)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
-    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a 3D-printed prop guard iterated through four versions, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is largely done (motor outputs, radio link, failsafe tests, a first LiPo connection, and a hand-held arm test with propellers fitted) and a software-in-the-loop simulation flies scripted lidar-mapping runs; the real quadrotor has not flown.",
+    oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a 3D-printed prop guard iterated through four versions, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is largely done (motor outputs, radio link, failsafe tests, a first LiPo connection, and a hand-held arm test with propellers fitted), the real quadrotor has made its first short manual flight (video below, no flight data analysed yet), and a software-in-the-loop simulation flies scripted lidar-mapping runs.",
     role: "Independent Project Lead: component selection, full-assembly CAD, custom parts, prop-guard redesign and FEA, hardware build, soldering, and flight-controller bring-up.",
     timeframe: "Sep 2026 – Present",
     category: "Robotics",
@@ -290,6 +290,7 @@ const PROJECTS = [
       type: "photos",
       items: [
         { src: "images/quadrotor-assembly-v4-guards-cad.jpg", alt: "SolidWorks isometric view of the quadrotor frame with motors, three-blade propellers, standoffs and four open-arc v4 prop guards", caption: "CAD view with the v4 prop guards, showing how they sit around the props. Not a complete assembly: some components are left out." },
+        { src: "images/quadrotor-on-landing-legs-2026-12-18.jpg", alt: "Side view of the quadrotor standing on four black printed landing legs on a soldering mat, with the red 1500 mAh LiPo pack hanging under the frame between the legs and the guarded propellers above", caption: "The quadrotor on its four printed landing legs (PLA), with the 1500 mAh battery under the frame and the prop guards and propellers fitted. Mass of the legs, 13.8 g, is a slicer estimate, not weighed." },
         { src: "images/quadrotor-landing-leg-cad.jpg", alt: "SolidWorks view of one landing leg: a flat mounting plate with four screw holes and a center cutout at the top, and a long straight leg leaning 15 degrees from vertical down to a small flat foot", caption: "CAD of one of four landing legs (design only, Dec 2026): 47 mm tall and leaned 15 degrees from vertical so the battery can hang under the frame with clearance to the floor. First prints in PLA, since that is what I have on hand." },
         { src: "images/quadrotor-build-top.jpg", alt: "Top-down view of the carbon-fiber X frame on a soldering mat, with four brushless motors on the arms and each motor's three leads routed to a 4-in-1 ESC at the center", caption: "Top view, Dec 2026: 250 mm carbon-fiber frame with all four motors soldered to the Holybro Tekko32 4-in-1 ESC" },
         { src: "images/quadrotor-esc-power.jpg", alt: "Close-up of the 4-in-1 ESC with motor phase wires soldered to its pads, a black electrolytic capacitor, and the red and black XT60 battery leads soldered to the power pads", caption: "Power wiring: a 35 V 1000 µF capacitor soldered across the ESC's + and - battery pads, with the XT60 lead on the same pads and the motor phase leads on the outputs. Continuity, short, and polarity checks passed; no battery connected yet." },
@@ -298,6 +299,7 @@ const PROJECTS = [
       ],
       videos: [
         { src: "videos/quadrotor-sim-maze-tour.mp4", poster: "videos/quadrotor-sim-maze-tour.jpg", caption: "Simulation only (not the real quadrotor): a scripted ArduPilot SITL flight through a 20 m maze in Gazebo, with the live 2D lidar scan and map building in RViz. The simulated drone still uses simulated GPS. First third of the recording trimmed." },
+        { src: "videos/quadrotor-first-flight-2026-12-19.mp4", poster: "videos/quadrotor-first-flight-2026-12-19.jpg", caption: "Real quadrotor, first short manual flight, 2026-12-19 (sound removed, filmed low and handheld): flown from the transmitter in a room. It rose off the floor and crossed the room before I landed it early. Not a hover test, and no altitude or position hold was used." },
         { src: "videos/quadrotor-arm-test-2026-12-17.mp4", poster: "videos/quadrotor-arm-test-2026-12-17.jpg", caption: "Real quadrotor, 2026-12-17 (sound removed): armed from the transmitter's SA switch on a LiPo with propellers fitted and guards on, held in my hand with the motors spinning. This is not a flight. Later props-on tests will be restrained or tethered." },
       ],
     },
@@ -326,16 +328,22 @@ const PROJECTS = [
         propellers off and worked through bring-up. On 2026-12-17 I connected a LiPo battery
         for the first time (propellers off, voltage reading checked against a multimeter), then
         armed the quadrotor from the transmitter with propellers fitted while holding it in my
-        hand. The real quadrotor has not flown.<br><br>
-        <strong>Landing legs (design, Dec 2026).</strong> To hang the battery under the frame
-        instead of on top, I designed four landing legs in SolidWorks. The pack measures about
+        hand. On 2026-12-19 it flew for the first time: a few seconds in my room, flown by hand
+        from the transmitter, with the battery under the frame on the new landing legs. It rose
+        off the floor, travelled a few metres across the room and I landed it early because I did
+        not know where it would go. The video was shot low and handheld, so it cannot show height,
+        drift or vibration; I have not yet analysed the flight log. This is a first brief
+        flight, not a hover test, and no position or altitude hold has been attempted.<br><br>
+        <strong>Landing legs (Dec 2026).</strong> To hang the battery under the frame
+        instead of on top, I designed four landing legs in SolidWorks and printed them in PLA. The pack measures about
         27 mm tall and I wanted at least 15 to 20 mm of clearance between it and the floor, so
         each leg is 47 mm tall (27 mm plus 20 mm), leaned 15 degrees from vertical for a slightly
         wider footprint. The four legs together come to 13.8 g (slicer estimate, not weighed),
-        within the 10 to 20 g placeholder I had put in the weight budget. The first prints will
-        be PLA, since that is the filament I have on hand. The legs have not been tested on the
-        quadrotor, and the strap and any foam pad under the pack will take a few millimetres of
-        the clearance, so the legs may need to be taller.<br><br>
+        within the 10 to 20 g placeholder I had put in the weight budget. They are
+        fitted now and the quadrotor stands on them with the pack hanging underneath (photo below),
+        printed in PLA because that is the filament I have on hand. The strap and any foam pad
+        under the pack take a few millimetres of the clearance, and I have not yet measured the
+        printed clearance or weighed the legs.<br><br>
         <strong>Power system:</strong> the four motors' phase leads, then a 35 V 1000 &micro;F
         capacitor and the XT60 lead, are soldered to the ESC's power pads. Before any
         battery goes near it, I checked every joint with a multimeter: each motor's pads connect
@@ -429,14 +437,15 @@ const PROJECTS = [
         a first LiPo connection with propellers off (the flight controller's voltage reading within 0.04 V of a multimeter); a hand-held arm test with propellers fitted (video below); a props-off bench bring-up (motor outputs and directions, radio link, arming, radio
         failsafe and emergency-stop tests, and four-motor RPM within about 2%); and a prop guard
         iterated from v1 to v4 (sliced mass down 81%, 55.7 g to 10.3 g per guard; v1 and v2 also
-        compared by FEA); and four landing legs designed (CAD only) to carry the battery under the frame. <strong>Simulation:</strong> three scripted flights through the maze
+        compared by FEA); four landing legs designed, printed in PLA and fitted so the battery hangs under the frame; and a first short manual flight in a room (video below). <strong>Simulation:</strong> three scripted flights through the maze
         ran as planned, and the saved lidar map is accurately placed (median 9 cm from the true
         walls, 94% of mapped wall cells within 20 cm) but sparse, covering about 25% of the true
         wall length. <strong>Not done:</strong> charging the pack with my charger (it would not
-        detect the balance lead), a restrained or tethered props-on test, a working height
-        sensor, battery current calibration, any flight of the real quadrotor, and any measured
-        check of the design calculations. <strong>Next:</strong> charge the pack,
-        print and fit the landing legs, weigh the build, then short tethered Stabilize hops, and an optical-flow and rangefinder
+        detect the balance lead), a working height
+        sensor, battery current calibration, review of the flight log (vibration, drift), any
+        hover or position-hold test, and any measured check of the design calculations.
+        <strong>Next:</strong> review the flight log, charge the pack, weigh the build, repeat
+        short low flights, and add an optical-flow and rangefinder
         module before any indoor hover; in simulation,
         SLAM-based position with GPS off.`,
     },
