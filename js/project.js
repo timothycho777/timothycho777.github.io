@@ -145,6 +145,68 @@ function videosHTML(project, heading) {
     </div>`;
 }
 
+/* Media shown beside the text so it is seen without scrolling.
+   Hero (top right): first video if any, else first photo. Rail (beside the body): all media, sticky on wide screens. */
+function ownMedia(project) {
+  const pick = p => {
+    const m = p.media || {};
+    return {
+      photos: m.type === 'photos' ? (m.items || []) : [],
+      videos: m.videos || []
+    };
+  };
+  let out = pick(project);
+  /* A project with no media of its own borrows from its component sub-projects. */
+  if (!out.photos.length && !out.videos.length) {
+    out = { photos: [], videos: [] };
+    (project.subProjects || []).forEach(id => {
+      const sp = PROJECTS.find(p => p.id === id);
+      if (!sp) return;
+      const m = pick(sp);
+      out.photos = out.photos.concat(m.photos);
+      out.videos = out.videos.concat(m.videos);
+    });
+  }
+  out.videos = out.videos.slice().sort((a, b) => (b.hero ? 1 : 0) - (a.hero ? 1 : 0));
+  return out;
+}
+
+function heroHTML(project) {
+  const { photos, videos } = ownMedia(project);
+  if (!photos.length && !videos.length) return '';
+  const v = videos[0];
+  const main = v
+    ? `<video controls muted loop playsinline preload="metadata"${v.poster ? ` poster="${v.poster}"` : ''} aria-label="${escapeAttr(v.caption)}" data-hero-video>
+         <source src="${v.src}" type="video/mp4">
+       </video>
+       <figcaption>${v.caption}</figcaption>`
+    : `<img src="${photos[0].src}" alt="${escapeAttr(photos[0].alt)}" data-lightbox="${photos[0].src}" data-alt="${escapeAttr(photos[0].alt)}">
+       <figcaption>${photos[0].caption}</figcaption>`;
+  const thumbs = photos.slice(v ? 0 : 1, v ? 4 : 5);
+  const total = photos.length + videos.length;
+  return `
+    <aside class="proj-hero" aria-label="Project media">
+      <figure class="proj-hero-main">${main}</figure>
+      ${thumbs.length ? `<div class="proj-hero-thumbs">${thumbs.map(img => `
+        <img src="${img.src}" alt="${escapeAttr(img.alt)}" loading="lazy" data-lightbox="${img.src}" data-alt="${escapeAttr(img.alt)}">`).join('')}</div>` : ''}
+      ${total > 1 ? `<a class="proj-hero-more" href="#proj-media">${photos.length} photos${videos.length ? ` and ${videos.length} video${videos.length > 1 ? 's' : ''}` : ''}, see all below</a>` : ''}
+    </aside>`;
+}
+
+function railHTML(project) {
+  const { photos, videos } = ownMedia(project);
+  if (!photos.length && !videos.length) return '';
+  return `
+    <aside class="proj-rail" aria-label="Photos and videos">
+      ${videos.map(v => `
+        <figure><video controls muted playsinline preload="metadata"${v.poster ? ` poster="${v.poster}"` : ''} aria-label="${escapeAttr(v.caption)}"><source src="${v.src}" type="video/mp4"></video>
+        <figcaption>${v.caption}</figcaption></figure>`).join('')}
+      ${photos.map(img => `
+        <figure><img src="${img.src}" alt="${escapeAttr(img.alt)}" loading="lazy" data-lightbox="${img.src}" data-alt="${escapeAttr(img.alt)}">
+        <figcaption>${img.caption}</figcaption></figure>`).join('')}
+    </aside>`;
+}
+
 function diagramHTML(project) {
   if (project.hidePageDiagram) return '';
   if (project.media && project.media.type === 'diagram') {
@@ -213,21 +275,29 @@ function renderProject() {
   root.innerHTML = `
     ${backLinkHTML()}
 
-    <header class="proj-header">
-      <div class="eyebrow">${project.course || 'Project'}</div>
-      <h1 class="proj-title">${project.name}</h1>
-      ${statusPillHTML(project.status)}
-      <p class="proj-lede">${project.oneLiner}</p>
-      ${metaHTML(project)}
-      ${tagsHTML(project)}
-    </header>
+    <div class="proj-top${heroHTML(project) ? ' has-hero' : ''}">
+      <header class="proj-header">
+        <div class="eyebrow">${project.course || 'Project'}</div>
+        <h1 class="proj-title">${project.name}</h1>
+        ${statusPillHTML(project.status)}
+        <p class="proj-lede">${project.oneLiner}</p>
+        ${metaHTML(project)}
+        ${tagsHTML(project)}
+      </header>
+      ${heroHTML(project)}
+    </div>
 
     ${diagramHTML(project)}
 
-    <div class="proj-body">
-      ${sectionsHTML(project)}
-      ${hasOwnPhotos ? galleryHTML(project, 'Photos') : ''}
-      ${videosHTML(project, 'Videos')}
+    <div class="proj-body-grid${railHTML(project) ? ' has-rail' : ''}">
+      <div class="proj-body">
+        ${sectionsHTML(project)}
+        <div id="proj-media">
+        ${hasOwnPhotos ? galleryHTML(project, 'Photos') : ''}
+        ${videosHTML(project, 'Videos')}
+        </div>
+      </div>
+      ${railHTML(project)}
     </div>
 
     ${subs.map((sub, i) => areaHTML(sub, i, subs.length)).join('')}
@@ -237,4 +307,11 @@ function renderProject() {
   `;
 
   window.scrollTo(0, 0);
+
+  const hv = document.querySelector('[data-hero-video]');
+  if (hv && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hv.muted = true;
+    const pr = hv.play();
+    if (pr && pr.catch) pr.catch(() => {});
+  }
 }

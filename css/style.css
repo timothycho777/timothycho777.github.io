@@ -694,6 +694,61 @@ main { counter-reset: section; }
 }
 .proj-videos figcaption { font-size: 0.82rem; line-height: 1.5; color: var(--ink-faint); margin-top: 0.5rem; }
 
+/* Media beside the text: hero at the top right, sticky rail beside the body */
+.proj-top.has-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.proj-top .proj-header { max-width: none; }
+.proj-hero { margin: 1.6rem 0 2rem; position: relative; min-width: 0; }
+.proj-top .proj-header { min-width: 0; }
+.proj-hero-main { margin: 0; }
+.proj-hero-main video, .proj-hero-main img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #0b131b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.proj-hero-main img { cursor: zoom-in; }
+.proj-hero-main figcaption { font-size: 0.8rem; line-height: 1.45; color: var(--ink-faint); margin-top: 0.45rem; }
+.proj-hero-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.7rem; }
+.proj-hero-thumbs img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; cursor: zoom-in;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--bg-inset);
+}
+.proj-hero-thumbs img:hover { border-color: var(--accent); }
+.proj-hero-more { display: inline-block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--accent); text-decoration: none; }
+.proj-hero-more:hover { text-decoration: underline; }
+
+.proj-body-grid.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 2.5rem; align-items: start; }
+.proj-rail {
+  position: sticky; top: 5rem;
+  max-height: calc(100vh - 6.5rem);
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1.1rem;
+  padding-right: 0.3rem;
+}
+.proj-rail figure { margin: 0; }
+.proj-rail img, .proj-rail video {
+  width: 100%; display: block; border: 1px solid var(--border); border-radius: var(--radius); background: #0b131b;
+}
+.proj-rail img { aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; }
+.proj-rail video { aspect-ratio: 16 / 9; object-fit: contain; }
+.proj-rail figcaption { font-size: 0.78rem; line-height: 1.45; color: var(--ink-faint); margin-top: 0.4rem; }
+@media (max-width: 1100px) {
+  .proj-body-grid.has-rail { grid-template-columns: 1fr; }
+  .proj-rail { display: none; }
+}
+@media (max-width: 860px) {
+  .proj-top.has-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .proj-hero { margin-top: 0; order: -1; margin-bottom: 1.2rem; }
+}
+
 /* Separate areas for component write-ups (e.g. Snorlax + Bear Walker) */
 .proj-area {
   margin-top: 3.5rem;

@@ -299,7 +299,7 @@ const PROJECTS = [
       ],
       videos: [
         { src: "videos/quadrotor-sim-maze-tour.mp4", poster: "videos/quadrotor-sim-maze-tour.jpg", caption: "Simulation only (not the real quadrotor): a scripted ArduPilot SITL flight through a 20 m maze in Gazebo, with the live 2D lidar scan and map building in RViz. The simulated drone still uses simulated GPS. First third of the recording trimmed." },
-        { src: "videos/quadrotor-first-flight-2026-12-19.mp4", poster: "videos/quadrotor-first-flight-2026-12-19.jpg", caption: "Real quadrotor, first short manual flight, 2026-12-19 (sound removed, filmed low and handheld): flown from the transmitter in a room. It rose off the floor and crossed the room before I landed it early. Not a hover test, and no altitude or position hold was used." },
+        { hero: true, src: "videos/quadrotor-first-flight-2026-12-19.mp4", poster: "videos/quadrotor-first-flight-2026-12-19.jpg", caption: "Real quadrotor, first short manual flight, 2026-12-19 (sound removed, filmed low and handheld): flown from the transmitter in a room. It rose off the floor and crossed the room before I landed it early. Not a hover test, and no altitude or position hold was used." },
         { src: "videos/quadrotor-arm-test-2026-12-17.mp4", poster: "videos/quadrotor-arm-test-2026-12-17.jpg", caption: "Real quadrotor, 2026-12-17 (sound removed): armed from the transmitter's SA switch on a LiPo with propellers fitted and guards on, held in my hand with the motors spinning. This is not a flight. Later props-on tests will be restrained or tethered." },
       ],
     },
