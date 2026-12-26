@@ -86,7 +86,6 @@ const CATEGORIES = ["All", "Mechanical Design", "Robotics", "Aerospace"];
 const PROJECTS = [
   {
     id: "stms-emissivity-study",
-    result: { num: "≤ 0.3 °C", label: "Thermal Desktop vs. hand energy balance, all six emissivities" },
     name: "STMS Emissivity Study (Preliminary)",
     course: "UCI Spacecraft Thermal Management Systems (STMS), Space Theory Subteam",
     oneLiner: "Built a simplified Thermal Desktop model of a CubeSat and swept the radiating face's emissivity from 0.3 to 0.8 in a simulated 500 km orbit. Results match an independent hand energy balance to within 0.3 °C.",
@@ -158,7 +157,6 @@ const PROJECTS = [
   },
   {
     id: "attritable-drone-capstone",
-    result: { num: "Hover not yet stable", label: "Proof-of-concept test result; the design is being revised" },
     name: "One-Way Attritable Drone: Tiltrotor VTOL (Senior Capstone)",
     course: "MAE 151A/151B, Senior Capstone",
     oneLiner: "Five-person UC Irvine capstone team designing a low-cost, autonomous tiltrotor tricopter VTOL aircraft for a Dassault Systèmes request for proposal. I model the fuselage and wing in SolidWorks, ran the battery trade study, and 3D-print the fuselage. The first proof-of-concept did not hover stably, and that result is driving the next design.",
@@ -276,7 +274,6 @@ const PROJECTS = [
   {
     id: "quadrotor",
     thumb: { src: "images/thumbs/quadrotor.jpg", alt: "Top-down view of the carbon-fiber quadrotor frame with four motors soldered to the 4-in-1 ESC" },
-    result: { num: "−81%", label: "Prop-guard mass, v1 to v4 (slicer estimate)" },
     name: "GPS-Denied Indoor Quadrotor (Build in Progress)",
     course: "Independent Project",
     oneLiner: "Building a 250 mm quadrotor intended for GPS-denied indoor navigation: custom CAD parts, a 3D-printed prop guard iterated through four versions, a soldered power system, and ArduPilot flashed to the flight controller. Bench bring-up is largely done (motor outputs, radio link, failsafe tests, a first LiPo connection, and a hand-held arm test with propellers fitted), the real quadrotor has made its first short manual flight (video below, no flight data analysed yet), and a software-in-the-loop simulation flies scripted lidar-mapping runs.",
@@ -531,8 +528,7 @@ const PROJECTS = [
   },
   {
     id: "legged-walking-robot",
-    result: { num: "8 legs", label: "Team-built walking robot" },
-    name: "Legged Walking Robot — Mechanism Design to Team Build",
+    name: "Eight-Legged Walking Robot",
     course: "MAE 183, Computer-Aided Mechanical Design",
     oneLiner: "Carried a four-bar leg mechanism from kinematic design and simulated CAD through a physically built, team-fabricated 8-leg walking robot.",
     role: "Individual: leg-mechanism kinematics & CAD (sole designer). Team build: Team Member, wiring the electronics and assembling one leg mechanism.",
@@ -664,7 +660,6 @@ const PROJECTS = [
   {
     id: "zotbotics-arm",
     thumb: { src: "images/thumbs/zotbotics.jpg", alt: "The ZotBotics team standing with the assembled robotic arm on its demo stand" },
-    result: { num: "1st of 14", label: "Team result, rock-paper-scissors robot-arm competition" },
     name: "ZOTBotics — Robot Arm",
     course: "UCI ZOTBotics Makerspace (ZIMS)",
     oneLiner: "Designed the hand/finger end-effector for a 3D-printed robotic arm that placed 1st of 14 teams in a live Rock-Paper-Scissors competition.",
